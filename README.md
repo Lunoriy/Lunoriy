@@ -37,14 +37,11 @@
 
 ### ◢ aniworld-rs ◣
 
-<sub>native rust downloader  ·  tui  ·  web ui  ·  one binary</sub>
+<sub>native rust downloader  ·  tui (live)  ·  web ui  ·  one binary</sub>
 
 <a href="https://github.com/Lunoriy/aniworld-rs"><img src="assets/terminal.svg" width="100%" alt="aniworld-rs"></a>
 
-<a href="https://github.com/Lunoriy/aniworld-rs">
-<img src="https://raw.githubusercontent.com/Lunoriy/aniworld-rs/main/screenshots/04-download.png" width="49%" alt="terminal dashboard">
-<img src="https://raw.githubusercontent.com/Lunoriy/aniworld-rs/main/screenshots/web-01-home.png" width="49%" alt="web ui">
-</a>
+<a href="https://github.com/Lunoriy/aniworld-rs"><img src="assets/web-ui.png" width="70%" alt="aniworld-rs web ui"></a>
 
 ![Rust](https://img.shields.io/badge/Rust-2b2b2b?style=flat-square&logo=rust&logoColor=white)
 ![Linux](https://img.shields.io/badge/Linux-2b2b2b?style=flat-square&logo=linux&logoColor=white)
