@@ -1,3 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="20" viewBox="0 0 900 20" role="img" aria-label="Section divider">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="20" viewBox="0 0 900 20" role="img" aria-label="Animated section divider">
   <rect x="60" y="9" width="780" height="1" fill="#393c40"/>
+  <rect x="60" y="7.5" width="4" height="4" fill="#d0d0d0">
+    <animate attributeName="x" values="60;836;60" dur="6s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="448" y="7" width="4" height="4" fill="none" stroke="#d0d0d0">
+    <animateTransform attributeName="transform" type="rotate" values="0 450 9;360 450 9" dur="8s" repeatCount="indefinite"/>
+  </rect>
 </svg>

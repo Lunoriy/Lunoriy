@@ -1,5 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="44" viewBox="0 0 900 44" font-family="'JetBrains Mono','Fira Code','SF Mono',Consolas,monospace">
   <rect x="60" y="21" width="276" height="1" fill="#393c40"/>
   <rect x="564" y="21" width="276" height="1" fill="#393c40"/>
+  <circle cy="21.5" r="2" fill="#d0d0d0">
+    <animate attributeName="cx" values="60;336" dur="2.5s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;0" dur="2.5s" repeatCount="indefinite"/>
+  </circle>
+  <circle cy="21.5" r="2" fill="#d0d0d0">
+    <animate attributeName="cx" values="564;840" dur="2.5s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;0" dur="2.5s" repeatCount="indefinite"/>
+  </circle>
   <text x="450" y="28" fill="#d0d0d0" text-anchor="middle" font-size="15" font-weight="700" letter-spacing="8">ANIWORLD-RS</text>
 </svg>
