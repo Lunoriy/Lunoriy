@@ -13,10 +13,9 @@ if (!privateToken) {
   console.warn("PRIVATE_GITHUB_TOKEN is missing; private commits will not be included.");
 }
 
-const response = await fetch(eventsEndpoint, { headers });
-if (!response.ok) throw new Error(`GitHub events failed: ${response.status}`);
-
-const events = await response.json();
+const eventsResponse = await fetch(eventsEndpoint, { headers });
+if (!eventsResponse.ok) throw new Error(`GitHub events failed: ${eventsResponse.status}`);
+const events = await eventsResponse.json();
 const commits = [];
 const shortMessage = (message) => {
   const firstLine = String(message || "update").split("\n")[0].trim();
@@ -24,17 +23,41 @@ const shortMessage = (message) => {
 };
 
 for (const event of events) {
-  if (event.type !== "PushEvent" || !event.payload?.commits) continue;
+  if (commits.length >= 25) break;
+  if (event.type !== "PushEvent") continue;
+
+  const before = event.payload?.before;
+  const head = event.payload?.head;
+  const repoName = event.repo?.name;
+  if (!before || !head || !repoName) {
+    console.warn("A push event is missing commit range data and was skipped.");
+    continue;
+  }
+
   const isPrivate = event.public === false;
-  const repo = isPrivate ? "private" : event.repo.name.replace(/^Lunoriy\//, "");
-  for (const commit of [...event.payload.commits].reverse()) {
-    commits.push(`${repo}  /  ${shortMessage(commit.message)}`);
+  const comparePath = /^0+$/.test(before)
+    ? `https://api.github.com/repos/${repoName}/commits/${head}`
+    : `https://api.github.com/repos/${repoName}/compare/${before}...${head}`;
+  const compareResponse = await fetch(comparePath, { headers });
+  if (!compareResponse.ok) {
+    throw new Error(`Commit lookup failed: ${compareResponse.status}`);
+  }
+  const comparison = await compareResponse.json();
+  const pushedCommits = Array.isArray(comparison) ? [comparison] : comparison.commits;
+  if (!Array.isArray(pushedCommits)) {
+    throw new Error("GitHub commit comparison returned an invalid response.");
+  }
+
+  const repoLabel = isPrivate ? "private" : repoName.replace(/^Lunoriy\//, "");
+  for (const commit of [...pushedCommits].reverse()) {
+    commits.push(`${repoLabel}  /  ${shortMessage(commit.commit?.message)}`);
+    if (commits.length >= 25) break;
   }
 }
 
 const tickerItems = privateToken
-  ? commits.slice(0, 25)
-  : ["private commits: add PRIVATE_GITHUB_TOKEN", ...commits.slice(0, 25)];
+  ? commits
+  : ["private commits: add PRIVATE_GITHUB_TOKEN", ...commits];
 if (!tickerItems.length) tickerItems.push("no recent commits");
 const escapeXml = (value) => value
   .replaceAll("&", "&amp;")
