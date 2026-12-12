@@ -22,9 +22,6 @@
 </tr>
 </table>
 
-<img src="assets/divider.svg" width="100%" alt="">
-
-<sub>recent activity</sub>
 
 <img src="assets/commit-ticker.svg" width="760" alt="Recent GitHub commits">
 
