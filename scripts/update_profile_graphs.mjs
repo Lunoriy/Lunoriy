@@ -19,9 +19,6 @@ if (!totalMatch || cells.length === 0) {
 const total = Number(totalMatch[1].replaceAll(",", ""));
 const dayMs = 24 * 60 * 60 * 1000;
 const dateValue = (date) => Date.parse(`${date}T00:00:00Z`);
-const firstDate = dateValue(cells[0].date);
-const firstSunday = firstDate - new Date(firstDate).getUTCDay() * dayMs;
-const weeks = Math.floor((dateValue(cells.at(-1).date) - firstSunday) / (7 * dayMs)) + 1;
 const activeDates = new Set(cells.filter(({ level }) => level > 0).map(({ date }) => date));
 
 let longestStreak = 0;
@@ -52,53 +49,76 @@ while (currentDate && activeDates.has(currentDate)) {
   currentDate = new Date(dateValue(currentDate) - dayMs).toISOString().slice(0, 10);
 }
 
-const graphX = 37;
-const graphY = 38;
-const cellSize = 10;
-const cellGap = 3;
-const cellStep = cellSize + cellGap;
+const chartLeft = 24;
+const chartRight = 744;
+const chartTop = 42;
+const chartBottom = 132;
+const chartHeight = chartBottom - chartTop;
 const monthLabels = new Map();
-const graphCells = cells.map(({ date, level }, index) => {
-  const timestamp = dateValue(date);
-  const week = Math.floor((timestamp - firstSunday) / (7 * dayMs));
-  const row = new Date(timestamp).getUTCDay();
+const cumulativeLevels = [];
+let cumulativeActivity = 0;
+const levelValues = [0, 1, 2.5, 4.5, 7];
+for (const [index, { date, level }] of cells.entries()) {
+  cumulativeActivity += levelValues[level];
+  cumulativeLevels.push(cumulativeActivity);
   const monthKey = date.slice(0, 7);
-  if (!monthLabels.has(monthKey)) monthLabels.set(monthKey, { date, week });
+  if (!monthLabels.has(monthKey)) monthLabels.set(monthKey, index);
+}
 
-  const x = graphX + week * cellStep;
-  const y = graphY + row * cellStep;
-  const delay = (index * 0.018).toFixed(3);
-  return `  <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="${delay}s" dur="0.28s" fill="freeze"/><rect x="${x}" y="${y}" width="${cellSize}" height="${cellSize}" rx="2" class="level-${level}"/></g>`;
-}).join("\n");
-
-const monthText = [...monthLabels.values()].map(({ date, week }) => {
+const maximumActivity = cumulativeActivity || 1;
+const points = cumulativeLevels.map((value, index) => ({
+  x: chartLeft + index * (chartRight - chartLeft) / (cumulativeLevels.length - 1),
+  y: chartBottom - value / maximumActivity * chartHeight,
+}));
+const linePath = points.map(({ x, y }, index) =>
+  `${index === 0 ? "M" : "L"}${x.toFixed(2)},${y.toFixed(2)}`
+).join(" ");
+const areaPath = `${linePath} L${chartRight},${chartBottom} L${chartLeft},${chartBottom} Z`;
+const pathLength = points.slice(1).reduce((length, point, index) => {
+  const previous = points[index];
+  return length + Math.hypot(point.x - previous.x, point.y - previous.y);
+}, 0).toFixed(2);
+const monthText = [...monthLabels.entries()].map(([monthKey, index]) => {
+  const date = `${monthKey}-01`;
   const month = new Date(`${date}T00:00:00Z`).toLocaleString("en-US", {
     month: "short",
     timeZone: "UTC",
   });
-  return `  <text x="${graphX + week * cellStep}" y="20" class="label">${month}</text>`;
+  const x = chartLeft + index * (chartRight - chartLeft) / (cumulativeLevels.length - 1);
+  return `  <text x="${x.toFixed(2)}" y="20" class="label">${month}</text>`;
 }).join("\n");
 
-const activitySvg = `<svg xmlns="http://www.w3.org/2000/svg" width="760" height="140" viewBox="0 0 760 140" role="img" aria-label="GitHub contributions in the last year">
+const activitySvg = `<svg xmlns="http://www.w3.org/2000/svg" width="760" height="160" viewBox="0 0 760 160" role="img" aria-label="Animated cumulative GitHub activity graph, ${total} contributions in the last year">
   <style>
-    .label { fill: #8c8c8c; font: 11px ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .level-0 { fill: #16191d; }
-    .level-1 { fill: #393c40; }
-    .level-2 { fill: #6a6e73; }
-    .level-3 { fill: #a7aaae; }
-    .level-4 { fill: #ffffff; }
+    .label { fill: #8c8c8c; font: 10px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .grid { stroke: #393c40; stroke-width: 1; opacity: .3; }
+    .area { fill: #8c8c8c; }
+    .line { fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .marker { fill: #ffffff; }
     @media (prefers-color-scheme: light) {
       .label { fill: #6b7076; }
-      .level-0 { fill: #ebedf0; }
-      .level-1 { fill: #c6cbd1; }
-      .level-2 { fill: #8c929a; }
-      .level-3 { fill: #595f68; }
-      .level-4 { fill: #24292f; }
+      .area { fill: #393c40; }
+      .line { stroke: #393c40; }
+      .marker { fill: #393c40; }
     }
   </style>
-  <text x="0" y="20" class="label">${total.toLocaleString("en-US")} contributions / last year</text>
+  <text x="0" y="20" class="label">CUMULATIVE ACTIVITY</text>
 ${monthText}
-${graphCells}
+  <text x="${chartRight}" y="20" text-anchor="end" class="label">${total.toLocaleString("en-US")} contributions / year</text>
+  <line x1="${chartLeft}" y1="${chartTop}" x2="${chartRight}" y2="${chartTop}" class="grid"/>
+  <line x1="${chartLeft}" y1="${(chartTop + chartBottom) / 2}" x2="${chartRight}" y2="${(chartTop + chartBottom) / 2}" class="grid"/>
+  <line x1="${chartLeft}" y1="${chartBottom}" x2="${chartRight}" y2="${chartBottom}" class="grid"/>
+  <path d="${areaPath}" class="area" opacity="0">
+    <animate attributeName="opacity" from="0" to="0.2" begin="0.5s" dur="9s" fill="freeze"/>
+  </path>
+  <path d="${linePath}" class="line" stroke-dasharray="${pathLength}" stroke-dashoffset="${pathLength}">
+    <animate attributeName="stroke-dashoffset" from="${pathLength}" to="0" begin="0s" dur="12s" fill="freeze"/>
+    <animate attributeName="stroke-width" values="2;2.5;2" begin="12s" dur="6s" repeatCount="indefinite"/>
+  </path>
+  <circle r="3" class="marker" opacity="0">
+    <animateMotion path="${linePath}" begin="12s" dur="26s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;0.35;1" begin="12s" dur="2.8s" repeatCount="indefinite"/>
+  </circle>
 </svg>`;
 
 const formatDays = (days) => `${days} day${days === 1 ? "" : "s"}`;

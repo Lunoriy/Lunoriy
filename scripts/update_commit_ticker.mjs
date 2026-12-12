@@ -13,48 +13,53 @@ if (!privateToken) {
   console.warn("PRIVATE_GITHUB_TOKEN is missing; private commits will not be included.");
 }
 
-const eventsResponse = await fetch(eventsEndpoint, { headers });
-if (!eventsResponse.ok) throw new Error(`GitHub events failed: ${eventsResponse.status}`);
-const events = await eventsResponse.json();
 const commits = [];
 const shortMessage = (message) => {
   const firstLine = String(message || "update").split("\n")[0].trim();
   return `${Array.from(firstLine).slice(0, 10).join("")}..`;
 };
 
-for (const event of events) {
-  if (commits.length >= 25) break;
-  if (event.type !== "PushEvent") continue;
+for (let page = 1; page <= 10 && commits.length < 25; page += 1) {
+  const eventsResponse = await fetch(`${eventsEndpoint}&page=${page}`, { headers });
+  if (!eventsResponse.ok) throw new Error(`GitHub events failed: ${eventsResponse.status}`);
+  const events = await eventsResponse.json();
+  if (!Array.isArray(events)) throw new Error("GitHub events returned an invalid response.");
+  if (events.length === 0) break;
 
-  const before = event.payload?.before;
-  const head = event.payload?.head;
-  const repoName = event.repo?.name;
-  if (!before || !head || !repoName) {
-    console.warn("A push event is missing commit range data and was skipped.");
-    continue;
-  }
-
-  const isPrivate = event.public === false;
-  const isNewBranch = /^0+$/.test(before);
-  const comparePath = isNewBranch
-    ? `https://api.github.com/repos/${repoName}/commits/${head}`
-    : `https://api.github.com/repos/${repoName}/compare/${before}...${head}`;
-  const compareResponse = await fetch(comparePath, { headers });
-  if (!compareResponse.ok) {
-    throw new Error(`Commit lookup failed: ${compareResponse.status}`);
-  }
-  const comparison = await compareResponse.json();
-  const pushedCommits = isNewBranch
-    ? [comparison]
-    : comparison.commits;
-  if (!Array.isArray(pushedCommits)) {
-    throw new Error("GitHub commit comparison returned an invalid response.");
-  }
-
-  const repoLabel = isPrivate ? "private" : repoName.replace(/^Lunoriy\//, "");
-  for (const commit of [...pushedCommits].reverse()) {
-    commits.push(`${repoLabel}  /  ${shortMessage(commit.commit?.message)}`);
+  for (const event of events) {
     if (commits.length >= 25) break;
+    if (event.type !== "PushEvent") continue;
+
+    const before = event.payload?.before;
+    const head = event.payload?.head;
+    const repoName = event.repo?.name;
+    if (!before || !head || !repoName) {
+      console.warn("A push event is missing commit range data and was skipped.");
+      continue;
+    }
+
+    const isPrivate = event.public === false;
+    const isNewBranch = /^0+$/.test(before);
+    const comparePath = isNewBranch
+      ? `https://api.github.com/repos/${repoName}/commits/${head}`
+      : `https://api.github.com/repos/${repoName}/compare/${before}...${head}`;
+    const compareResponse = await fetch(comparePath, { headers });
+    if (!compareResponse.ok) {
+      throw new Error(`Commit lookup failed: ${compareResponse.status}`);
+    }
+    const comparison = await compareResponse.json();
+    const pushedCommits = isNewBranch
+      ? [comparison]
+      : comparison.commits;
+    if (!Array.isArray(pushedCommits)) {
+      throw new Error("GitHub commit comparison returned an invalid response.");
+    }
+
+    const repoLabel = isPrivate ? "private" : repoName.replace(/^Lunoriy\//, "");
+    for (const commit of [...pushedCommits].reverse()) {
+      commits.push(`${repoLabel}  /  ${shortMessage(commit.commit?.message)}`);
+      if (commits.length >= 25) break;
+    }
   }
 }
 
@@ -87,7 +92,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="760" height="48" vie
     <text class="ticker" x="0" y="31" textLength="${sequenceWidth * 2}" lengthAdjust="spacing" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" letter-spacing="0.4">
       <animate attributeName="x" from="0" to="-${sequenceWidth}" dur="${duration}s" repeatCount="indefinite"/>
       <animate attributeName="opacity" from="0" to="1" begin="0s" dur="1.8s" fill="freeze"/>
-      ${repeated}
+      ${repeated.trimEnd()}
     </text>
   </g>
 </svg>`;
