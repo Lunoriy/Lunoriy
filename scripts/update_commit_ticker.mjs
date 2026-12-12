@@ -27,30 +27,33 @@ for (const event of events) {
   if (event.type !== "PushEvent" || !event.payload?.commits) continue;
   const isPrivate = event.public === false;
   const repo = isPrivate ? "private" : event.repo.name.replace(/^Lunoriy\//, "");
-  for (const commit of event.payload.commits) {
+  for (const commit of [...event.payload.commits].reverse()) {
     commits.push(`${repo}  /  ${shortMessage(commit.message)}`);
   }
 }
 
 const tickerItems = privateToken
-  ? commits.slice(0, 10)
-  : ["private commits: add PRIVATE_GITHUB_TOKEN", ...commits.slice(0, 9)];
-if (!tickerItems.length) tickerItems.push("no recent public commits");
+  ? commits.slice(0, 25)
+  : ["private commits: add PRIVATE_GITHUB_TOKEN", ...commits.slice(0, 25)];
+if (!tickerItems.length) tickerItems.push("no recent commits");
 const escapeXml = (value) => value
   .replaceAll("&", "&amp;")
   .replaceAll("<", "&lt;")
   .replaceAll(">", "&gt;")
   .replaceAll('"', "&quot;");
 const items = tickerItems.map(escapeXml).join("     ·     ");
-const repeated = `${items}     ·     ${items}`;
+const sequence = `${items}     ·     `;
+const repeated = `${sequence}${items}     ·     `;
+const sequenceWidth = Math.ceil(Array.from(sequence).length * 7.8);
+const duration = Math.max(24, sequenceWidth / 45).toFixed(1);
 
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="760" height="48" viewBox="0 0 760 48" role="img" aria-label="Recent GitHub commits">
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="760" height="48" viewBox="0 0 760 48" role="img" aria-label="Latest 25 GitHub commits">
   <defs>
     <clipPath id="clip"><rect width="760" height="48" rx="0"/></clipPath>
   </defs>
   <g clip-path="url(#clip)">
-    <text y="31" fill="#ffffff" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" letter-spacing="0.4">
-      <animate attributeName="x" from="760" to="-760" dur="24s" repeatCount="indefinite"/>
+    <text x="0" y="31" textLength="${sequenceWidth * 2}" lengthAdjust="spacing" fill="#ffffff" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" letter-spacing="0.4">
+      <animate attributeName="x" from="0" to="-${sequenceWidth}" dur="${duration}s" repeatCount="indefinite"/>
       ${repeated}
     </text>
   </g>
