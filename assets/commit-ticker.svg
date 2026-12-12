@@ -3,9 +3,9 @@
     <clipPath id="clip"><rect width="760" height="48" rx="0"/></clipPath>
   </defs>
   <g clip-path="url(#clip)">
-    <text x="0" y="31" textLength="438" lengthAdjust="spacing" fill="#ffffff" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" letter-spacing="0.4">
-      <animate attributeName="x" from="0" to="-219" dur="24.0s" repeatCount="indefinite"/>
-      no recent commits     ·     no recent commits     ·     
+    <text x="0" y="31" textLength="12012" lengthAdjust="spacing" fill="#ffffff" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" letter-spacing="0.4">
+      <animate attributeName="x" from="0" to="-6006" dur="133.5s" repeatCount="indefinite"/>
+      private  /  Merge..     ·     private  /  Add t..     ·     private  /  Merge..     ·     private  /  Give ..     ·     private  /  Merge..     ·     private  /  Blend..     ·     aniworld-rs  /  Add S..     ·     private  /  Merge..     ·     private  /  Give ..     ·     private  /  Merge..     ·     private  /  Add a..     ·     private  /  Merge..     ·     private  /  Add t..     ·     private  /  Merge..     ·     private  /  Give ..     ·     private  /  Merge..     ·     private  /  Add t..     ·     private  /  Merge..     ·     private  /  Kick ..     ·     aniworld-rs  /  Add a..     ·     aniworld-rs  /  Fetch..     ·     aniworld-rs  /  Add a..     ·     aniworld-rs  /  Wrap ..     ·     private  /  Merge..     ·     private  /  Make ..     ·     private  /  Merge..     ·     private  /  Add t..     ·     private  /  Merge..     ·     private  /  Give ..     ·     private  /  Merge..     ·     private  /  Blend..     ·     aniworld-rs  /  Add S..     ·     private  /  Merge..     ·     private  /  Give ..     ·     private  /  Merge..     ·     private  /  Add a..     ·     private  /  Merge..     ·     private  /  Add t..     ·     private  /  Merge..     ·     private  /  Give ..     ·     private  /  Merge..     ·     private  /  Add t..     ·     private  /  Merge..     ·     private  /  Kick ..     ·     aniworld-rs  /  Add a..     ·     aniworld-rs  /  Fetch..     ·     aniworld-rs  /  Add a..     ·     aniworld-rs  /  Wrap ..     ·     private  /  Merge..     ·     private  /  Make ..     ·     
     </text>
   </g>
 </svg>
