@@ -79,6 +79,7 @@ const sequenceWidth = Math.ceil(Array.from(sequence).length * 7.8);
 const duration = Math.max(36, sequenceWidth / 30).toFixed(1);
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="760" height="60" viewBox="0 0 760 60" role="img" aria-label="Latest ${commits.length} GitHub commits">
+  <animate attributeName="opacity" from="0" to="1" begin="0s" dur="1.8s" fill="freeze"/>
   <defs>
     <clipPath id="clip"><rect width="760" height="60" rx="0"/></clipPath>
     <style>

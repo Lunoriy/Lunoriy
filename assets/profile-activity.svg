@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="160" viewBox="0 0 760 160" role="img" aria-label="Animated cumulative GitHub activity graph, 79 contributions in the last three months">
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="160" viewBox="0 0 760 160" role="img" aria-label="Animated cumulative GitHub activity graph, 80 contributions in the last three months">
+  <animate attributeName="opacity" from="0" to="1" begin="0s" dur="1.8s" fill="freeze"/>
   <style>
     .label { fill: #8c8c8c; font: 10px ui-monospace, SFMono-Regular, Menlo, monospace; }
     .count { fill: #ffffff; font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; }
@@ -19,19 +20,19 @@
   <text x="187.80" y="40" class="label">Oct</text>
   <text x="412.64" y="40" class="label">Nov</text>
   <text x="630.22" y="40" class="label">Dec</text>
-  <text x="710" y="20" text-anchor="end" class="count">79 contributions</text>
+  <text x="710" y="20" text-anchor="end" class="count">80 contributions</text>
   <line x1="50" y1="52" x2="710" y2="52" class="grid"/>
   <line x1="50" y1="92" x2="710" y2="92" class="grid"/>
   <line x1="50" y1="132" x2="710" y2="132" class="grid"/>
-  <path d="M50.00,132.00 L97.14,132.00 L144.29,132.00 L191.43,132.00 L238.57,132.00 L285.71,131.14 L332.86,131.14 L380.00,131.14 L427.14,131.14 L474.29,131.14 L521.43,131.14 L568.57,131.14 L615.71,128.56 L662.86,128.56 L710.00,64.00 L710,132 L50,132 Z" class="area" opacity="0">
+  <path d="M50.00,132.00 L97.14,132.00 L144.29,132.00 L191.43,132.00 L238.57,132.00 L285.71,131.15 L332.86,131.15 L380.00,131.15 L427.14,131.15 L474.29,131.15 L521.43,131.15 L568.57,131.15 L615.71,128.60 L662.86,128.60 L710.00,64.00 L710,132 L50,132 Z" class="area" opacity="0">
     <animate attributeName="opacity" from="0" to="0.2" begin="0.5s" dur="9s" fill="freeze"/>
   </path>
-  <path d="M50.00,132.00 L97.14,132.00 L144.29,132.00 L191.43,132.00 L238.57,132.00 L285.71,131.14 L332.86,131.14 L380.00,131.14 L427.14,131.14 L474.29,131.14 L521.43,131.14 L568.57,131.14 L615.71,128.56 L662.86,128.56 L710.00,64.00" class="line" stroke-dasharray="692.87" stroke-dashoffset="692.87">
-    <animate attributeName="stroke-dashoffset" from="692.87" to="0" begin="0s" dur="12s" fill="freeze"/>
+  <path d="M50.00,132.00 L97.14,132.00 L144.29,132.00 L191.43,132.00 L238.57,132.00 L285.71,131.15 L332.86,131.15 L380.00,131.15 L427.14,131.15 L474.29,131.15 L521.43,131.15 L568.57,131.15 L615.71,128.60 L662.86,128.60 L710.00,64.00" class="line" stroke-dasharray="692.91" stroke-dashoffset="692.91">
+    <animate attributeName="stroke-dashoffset" from="692.91" to="0" begin="0s" dur="12s" fill="freeze"/>
     <animate attributeName="stroke-width" values="2;2.5;2" begin="12s" dur="6s" repeatCount="indefinite"/>
   </path>
   <circle r="3" class="marker" opacity="0">
-    <animateMotion path="M50.00,132.00 L97.14,132.00 L144.29,132.00 L191.43,132.00 L238.57,132.00 L285.71,131.14 L332.86,131.14 L380.00,131.14 L427.14,131.14 L474.29,131.14 L521.43,131.14 L568.57,131.14 L615.71,128.56 L662.86,128.56 L710.00,64.00" begin="12s" dur="26s" repeatCount="indefinite"/>
+    <animateMotion path="M50.00,132.00 L97.14,132.00 L144.29,132.00 L191.43,132.00 L238.57,132.00 L285.71,131.15 L332.86,131.15 L380.00,131.15 L427.14,131.15 L474.29,131.15 L521.43,131.15 L568.57,131.15 L615.71,128.60 L662.86,128.60 L710.00,64.00" begin="12s" dur="26s" repeatCount="indefinite"/>
     <animate attributeName="opacity" values="0;1;0.35;1" begin="12s" dur="2.8s" repeatCount="indefinite"/>
   </circle>
 </svg>

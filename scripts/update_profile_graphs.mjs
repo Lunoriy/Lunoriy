@@ -192,6 +192,7 @@ const pathLength = points.slice(1).reduce((length, point, index) => {
 const monthText = monthLabels.join("\n");
 
 const activitySvg = `<svg xmlns="http://www.w3.org/2000/svg" width="760" height="160" viewBox="0 0 760 160" role="img" aria-label="Animated cumulative GitHub activity graph, ${graphTotal} contributions in the last three months">
+  <animate attributeName="opacity" from="0" to="1" begin="0s" dur="1.8s" fill="freeze"/>
   <style>
     .label { fill: #8c8c8c; font: 10px ui-monospace, SFMono-Regular, Menlo, monospace; }
     .count { fill: #ffffff; font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; }
@@ -245,6 +246,7 @@ const metrics = [
   },
 ];
 const metricSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="760" height="104" viewBox="0 0 760 104" role="img" aria-label="${total} contributions, current streak ${formatDays(currentStreak)}, longest streak ${formatDays(longestStreak)}">
+  <animate attributeName="opacity" from="0" to="1" begin="0.2s" dur="1.8s" fill="freeze"/>
   <style>
     .label { fill: #8c8c8c; font: 9px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 1px; }
     .value { fill: #ffffff; font: 24px ui-monospace, SFMono-Regular, Menlo, monospace; }
