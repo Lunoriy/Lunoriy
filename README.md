@@ -23,7 +23,7 @@
 </table>
 
 
-<img src="assets/commit-ticker.svg?v=20261212-2316" width="760" alt="Recent GitHub commits">
+<img src="assets/commit-ticker-25.svg" width="760" alt="Recent GitHub commits">
 
 <img src="https://streak-stats.demolab.com/?user=Lunoriy&hide_border=true&border_radius=0&background=00000000&stroke=393c40&ring=ffffff&fire=ffffff&currStreakLabel=ffffff&sideLabels=ffffff&sideNums=ffffff&dates=ffffff&currStreakNum=ffffff" width="760" alt="GitHub streak">
 

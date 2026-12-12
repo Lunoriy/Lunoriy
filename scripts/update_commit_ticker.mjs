@@ -86,5 +86,5 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="760" height="48" vie
 </svg>`;
 
 await import("node:fs/promises").then(({ mkdir, writeFile }) =>
-  mkdir("assets", { recursive: true }).then(() => writeFile("assets/commit-ticker.svg", svg))
+  mkdir("assets", { recursive: true }).then(() => writeFile("assets/commit-ticker-25.svg", svg))
 );
