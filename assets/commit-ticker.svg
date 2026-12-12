@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="48" viewBox="0 0 760 48" role="img" aria-label="Recent GitHub commits">
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="48" viewBox="0 0 760 48" role="img" aria-label="Latest 25 GitHub commits">
   <defs>
     <clipPath id="clip"><rect width="760" height="48" rx="0"/></clipPath>
   </defs>
   <g clip-path="url(#clip)">
-    <text y="31" fill="#ffffff" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" letter-spacing="0.4">
-      <animate attributeName="x" from="760" to="-760" dur="24s" repeatCount="indefinite"/>
-      no recent public commits     ·     no recent public commits
+    <text x="0" y="31" textLength="438" lengthAdjust="spacing" fill="#ffffff" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" letter-spacing="0.4">
+      <animate attributeName="x" from="0" to="-219" dur="24.0s" repeatCount="indefinite"/>
+      no recent commits     ·     no recent commits     ·     
     </text>
   </g>
 </svg>
