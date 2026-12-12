@@ -20,7 +20,7 @@ const events = await response.json();
 const commits = [];
 const shortMessage = (message) => {
   const firstLine = String(message || "update").split("\n")[0].trim();
-  return `${Array.from(firstLine).slice(0, 4).join("")}...`;
+  return `${Array.from(firstLine).slice(0, 5).join("")}..`;
 };
 
 for (const event of events) {
