@@ -35,7 +35,8 @@ for (const event of events) {
   }
 
   const isPrivate = event.public === false;
-  const comparePath = /^0+$/.test(before)
+  const isNewBranch = /^0+$/.test(before);
+  const comparePath = isNewBranch
     ? `https://api.github.com/repos/${repoName}/commits/${head}`
     : `https://api.github.com/repos/${repoName}/compare/${before}...${head}`;
   const compareResponse = await fetch(comparePath, { headers });
@@ -43,7 +44,9 @@ for (const event of events) {
     throw new Error(`Commit lookup failed: ${compareResponse.status}`);
   }
   const comparison = await compareResponse.json();
-  const pushedCommits = Array.isArray(comparison) ? [comparison] : comparison.commits;
+  const pushedCommits = isNewBranch
+    ? [comparison]
+    : comparison.commits;
   if (!Array.isArray(pushedCommits)) {
     throw new Error("GitHub commit comparison returned an invalid response.");
   }
