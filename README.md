@@ -1,61 +1,81 @@
 <div align="center">
 
-<img src="assets/banner.png" alt="Lunoriy" width="260">
+<img src="assets/header.svg" width="100%" alt="Lunoriy">
 
-# Lunoriy
+[![Spotify](https://img.shields.io/badge/Spotify-Profile-2b2b2b?style=flat-square&logo=spotify&logoColor=white)](https://open.spotify.com/user/31lmbl4urflu6dto7r5rsxmbswyy)
+![Views](https://komarev.com/ghpvc/?username=Lunoriy&style=flat-square&color=2b2b2b&label=views)
 
-Software development and new technologies. I use Arch, btw.
+<img src="assets/divider.svg" width="100%" alt="">
 
-![Profile Views](https://komarev.com/ghpvc/?username=Lunoriy&style=for-the-badge&color=1DB954&label=PROFILE+VIEWS)
-[![Spotify Profile](https://img.shields.io/badge/Spotify-Profile-1DB954?style=for-the-badge&logo=spotify&logoColor=white)](https://open.spotify.com/user/31lmbl4urflu6dto7r5rsxmbswyy)
+<table>
+<tr>
+<td width="230" align="center" valign="middle">
+<img src="assets/banner.png" width="210" alt="">
+</td>
+<td valign="middle">
 
-</div>
+<pre>
+╭─ lunoriy ─────────────────────╮
+│ ❯ focus   software dev        │
+│ ❯ os      arch linux, btw     │
+│ ❯ lang    rust                │
+│ ❯ build   aniworld-rs         │
+│ ❯ next    new technologies    │
+╰───────────────────────────────╯
+</pre>
 
----
+![Arch Linux](https://img.shields.io/badge/Arch_Linux-2b2b2b?style=flat-square&logo=arch-linux&logoColor=white)
+![Rust](https://img.shields.io/badge/Rust-2b2b2b?style=flat-square&logo=rust&logoColor=white)
+![Git](https://img.shields.io/badge/Git-2b2b2b?style=flat-square&logo=git&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-2b2b2b?style=flat-square&logo=github&logoColor=white)
 
-## Stack
+</td>
+</tr>
+</table>
 
-<div align="center">
+<img src="assets/divider.svg" width="100%" alt="">
 
-![Arch Linux](https://img.shields.io/badge/Arch_Linux-1793D1?style=for-the-badge&logo=arch-linux&logoColor=white)
-![Rust](https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
+### ◢ aniworld-rs ◣
 
-</div>
+<sub>native rust downloader  ·  tui  ·  web ui  ·  one binary</sub>
 
-## Featured Project
-
-### [aniworld-rs](https://github.com/Lunoriy/aniworld-rs)
-
-A native Rust rewrite of AniWorld Downloader for aniworld.to and serienstream.to. One binary, no Python, with parallel HLS segments, a terminal dashboard and a web UI that works on the phone. Supports German and English audio tracks, dub and sub.
-
-![Rust](https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
-![Windows](https://img.shields.io/badge/Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white)
-![License](https://img.shields.io/github/license/Lunoriy/aniworld-rs?style=for-the-badge)
-
-<div align="center">
+<a href="https://github.com/Lunoriy/aniworld-rs"><img src="assets/terminal.svg" width="100%" alt="aniworld-rs"></a>
 
 <a href="https://github.com/Lunoriy/aniworld-rs">
-  <img src="https://raw.githubusercontent.com/Lunoriy/aniworld-rs/main/screenshots/04-download.png" alt="aniworld-rs terminal dashboard" width="48%">
-  <img src="https://raw.githubusercontent.com/Lunoriy/aniworld-rs/main/screenshots/web-01-home.png" alt="aniworld-rs web UI" width="48%">
+<img src="https://raw.githubusercontent.com/Lunoriy/aniworld-rs/main/screenshots/04-download.png" width="49%" alt="terminal dashboard">
+<img src="https://raw.githubusercontent.com/Lunoriy/aniworld-rs/main/screenshots/web-01-home.png" width="49%" alt="web ui">
 </a>
 
-</div>
+![Rust](https://img.shields.io/badge/Rust-2b2b2b?style=flat-square&logo=rust&logoColor=white)
+![Linux](https://img.shields.io/badge/Linux-2b2b2b?style=flat-square&logo=linux&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-2b2b2b?style=flat-square&logo=windows&logoColor=white)
+![License](https://img.shields.io/github/license/Lunoriy/aniworld-rs?style=flat-square&color=2b2b2b)
 
-## Now Playing
+<img src="assets/divider.svg" width="100%" alt="">
 
-<div align="center">
+### ◢ on repeat ◣
 
-[![spotify-github-profile](https://spotify-github-profile.kittinanx.com/api/view?uid=31lmbl4urflu6dto7r5rsxmbswyy&cover_image=true&theme=default&show_offline=false&background_color=121212&interchange=false&profanity=false&hide_remaster=false&bar_color=ffffff&bar_color_cover=true)](https://open.spotify.com/user/31lmbl4urflu6dto7r5rsxmbswyy)
+<table>
+<tr>
+<td align="center" valign="top">
 
-</div>
+<sub>now playing</sub>
 
-## Recently Played
+[![Now playing](https://spotify-github-profile.kittinanx.com/api/view?uid=31lmbl4urflu6dto7r5rsxmbswyy&cover_image=true&theme=default&show_offline=false&background_color=121212&interchange=false&profanity=false&hide_remaster=false&bar_color=ffffff&bar_color_cover=false)](https://open.spotify.com/user/31lmbl4urflu6dto7r5rsxmbswyy)
 
-<div align="center">
+</td>
+<td align="center" valign="top">
 
-[![Spotify recently played](https://spotify-recently-played.jeffreyca.workers.dev/svg?user=31lmbl4urflu6dto7r5rsxmbswyy&theme=transparent&time=0&logo=0&now_playing=0&explicit=0&username=off&accent_color=ffffff&logo_color=ffffff)](https://open.spotify.com/user/31lmbl4urflu6dto7r5rsxmbswyy)
+<sub>recently played</sub>
+
+[![Recently played](https://spotify-recently-played.jeffreyca.workers.dev/svg?user=31lmbl4urflu6dto7r5rsxmbswyy&theme=transparent&time=0&logo=0&now_playing=0&explicit=0&username=off&accent_color=ffffff&logo_color=ffffff)](https://open.spotify.com/user/31lmbl4urflu6dto7r5rsxmbswyy)
+
+</td>
+</tr>
+</table>
+
+<img src="assets/divider.svg" width="100%" alt="">
+
+<sub>❯ i use arch, btw</sub>
 
 </div>
