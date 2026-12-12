@@ -21,6 +21,7 @@ jobs:
       - name: Generate commit ticker
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PRIVATE_GITHUB_TOKEN: ${{ secrets.PRIVATE_GITHUB_TOKEN }}
         run: node scripts/update_commit_ticker.mjs
       - name: Commit changes
         run: |

@@ -5,7 +5,7 @@
   <g clip-path="url(#clip)">
     <text y="31" fill="#ffffff" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" letter-spacing="0.4">
       <animate attributeName="x" from="760" to="-760" dur="24s" repeatCount="indefinite"/>
-      no recent public commits     ·     no recent public commits
+      private commits: add PRIVATE_GITHUB_TOKEN     ·     private commits: add PRIVATE_GITHUB_TOKEN
     </text>
   </g>
 </svg>
