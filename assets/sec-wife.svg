@@ -1,3 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="44" viewBox="0 0 900 44" font-family="'JetBrains Mono','Fira Code','SF Mono',Consolas,monospace">
+  <rect x="60" y="21" width="310" height="1" fill="#393c40"/>
+  <rect x="530" y="21" width="310" height="1" fill="#393c40"/>
   <text x="450" y="28" fill="#d0d0d0" text-anchor="middle" font-size="15" font-weight="700" letter-spacing="8">MY WIFE</text>
 </svg>
