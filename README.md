@@ -25,9 +25,9 @@
 
 <img src="assets/commit-ticker-25.svg" width="760" alt="Recent GitHub commits">
 
-<img src="https://streak-stats.demolab.com/?user=Lunoriy&hide_border=true&border_radius=0&background=00000000&stroke=393c40&ring=ffffff&fire=ffffff&currStreakLabel=ffffff&sideLabels=ffffff&sideNums=ffffff&dates=ffffff&currStreakNum=ffffff" width="760" alt="GitHub streak">
+<img src="assets/profile-streak.svg" width="760" alt="GitHub contribution streaks">
 
-<img src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=Lunoriy&bg_color=00000000&color=ffffff&line=ffffff&point=ffffff&area=true&hide_border=true&area_color=2b2b2b" width="100%" alt="GitHub activity graph">
+<img src="assets/profile-activity.svg" width="100%" alt="GitHub activity graph">
 
 <img src="assets/sec-project.svg" width="100%" alt="aniworld-rs">
 

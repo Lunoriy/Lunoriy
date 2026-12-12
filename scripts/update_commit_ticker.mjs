@@ -19,7 +19,7 @@ const events = await eventsResponse.json();
 const commits = [];
 const shortMessage = (message) => {
   const firstLine = String(message || "update").split("\n")[0].trim();
-  return `${Array.from(firstLine).slice(0, 5).join("")}..`;
+  return `${Array.from(firstLine).slice(0, 10).join("")}..`;
 };
 
 for (const event of events) {
@@ -76,10 +76,17 @@ const duration = Math.max(24, sequenceWidth / 45).toFixed(1);
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="760" height="48" viewBox="0 0 760 48" role="img" aria-label="Latest 25 GitHub commits">
   <defs>
     <clipPath id="clip"><rect width="760" height="48" rx="0"/></clipPath>
+    <style>
+      .ticker { fill: #ffffff; }
+      @media (prefers-color-scheme: light) {
+        .ticker { fill: #393c40; }
+      }
+    </style>
   </defs>
   <g clip-path="url(#clip)">
-    <text x="0" y="31" textLength="${sequenceWidth * 2}" lengthAdjust="spacing" fill="#ffffff" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" letter-spacing="0.4">
+    <text class="ticker" x="0" y="31" textLength="${sequenceWidth * 2}" lengthAdjust="spacing" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" letter-spacing="0.4">
       <animate attributeName="x" from="0" to="-${sequenceWidth}" dur="${duration}s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" from="0" to="1" begin="0s" dur="1.8s" fill="freeze"/>
       ${repeated}
     </text>
   </g>

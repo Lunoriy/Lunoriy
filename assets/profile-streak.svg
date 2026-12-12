@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="96" viewBox="0 0 760 96" role="img" aria-label="81 contributions, current streak 2 days, longest streak 2 days">
+  <style>
+    .label { fill: #8c8c8c; font: 10px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 1.4px; }
+    .value { fill: #ffffff; font: 28px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .divider { stroke: #393c40; stroke-width: 1; }
+    @media (prefers-color-scheme: light) {
+      .label { fill: #6b7076; }
+      .value { fill: #393c40; }
+    }
+  </style>
+  <line x1="253" y1="14" x2="253" y2="82" class="divider"/>
+  <line x1="507" y1="14" x2="507" y2="82" class="divider"/>
+  <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="0.00s" dur="0.8s" fill="freeze"/><text x="126" y="38" text-anchor="middle" class="label">CONTRIBUTIONS / YEAR</text><text x="126" y="72" text-anchor="middle" class="value">81</text></g>
+  <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="0.35s" dur="0.8s" fill="freeze"/><text x="380" y="38" text-anchor="middle" class="label">CURRENT STREAK</text><text x="380" y="72" text-anchor="middle" class="value">2 days</text></g>
+  <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="0.70s" dur="0.8s" fill="freeze"/><text x="634" y="38" text-anchor="middle" class="label">LONGEST / YEAR</text><text x="634" y="72" text-anchor="middle" class="value">2 days</text></g>
+</svg>
