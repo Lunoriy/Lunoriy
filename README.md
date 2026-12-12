@@ -1,16 +1,20 @@
-## Hi there 👋
+# Lunoriy
 
-<!--
-**Lunoriy/Lunoriy** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+## About
 
-Here are some ideas to get you started:
+Softwareentwicklung und neue Technologien.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+## Spotify
+
+[![Spotify Profile](https://img.shields.io/badge/Spotify-Profil-1DB954?style=for-the-badge&logo=spotify&logoColor=white)](https://open.spotify.com/user/31lmbl4urflu6dto7r5rsxmbswyy)
+
+## Tools
+
+![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
+
+## GitHub Stats
+
+![GitHub Stats](https://github-readme-stats.vercel.app/api?username=Lunoriy&show_icons=true&theme=github_dark&hide_border=true)
+
+![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=Lunoriy&layout=compact&theme=github_dark&hide_border=true)
