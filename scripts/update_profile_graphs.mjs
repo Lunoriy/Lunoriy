@@ -1,46 +1,94 @@
 import { mkdir, writeFile } from "node:fs/promises";
 
-const response = await fetch("https://github.com/users/Lunoriy/contributions");
-if (!response.ok) {
-  throw new Error(`GitHub contributions request failed: ${response.status}`);
+const token = process.env.PRIVATE_GITHUB_TOKEN;
+if (!token) {
+  throw new Error("PRIVATE_GITHUB_TOKEN is required to include private contribution data.");
 }
 
-const html = await response.text();
-const totalMatch = html.match(/<h2[^>]*>([\s\S]*?)<\/h2>/i)?.[1]?.match(/([\d,]+)\s*contributions/i);
-const contributionCounts = new Map(
-  Array.from(html.matchAll(/<tool-tip\b[^>]*\bfor="([^"]+)"[^>]*>([\s\S]*?)<\/tool-tip>/gi), ([, id, label]) => {
-    const countMatch = label.match(/([\d,]+)\s+contributions?/i);
-    if (countMatch) return [id, Number(countMatch[1].replaceAll(",", ""))];
-    if (/^\s*No contributions\b/i.test(label)) return [id, 0];
-    return null;
-  }).filter((entry) => entry !== null),
-);
-const cells = Array.from(html.matchAll(/<td\b[^>]*>/g), ([tag]) => {
-  const date = tag.match(/\bdata-date="(\d{4}-\d{2}-\d{2})"/)?.[1];
-  if (!date) return null;
-
-  const id = tag.match(/\bid="([^"]+)"/)?.[1];
-  const level = tag.match(/\bdata-level="([0-4])"/)?.[1];
-  if (!id || level === undefined) {
-    throw new Error(`Contribution cell data could not be parsed for ${date}.`);
-  }
-
-  const contributions = contributionCounts.get(id);
-  if (contributions === undefined) {
-    throw new Error(`Contribution count could not be parsed for ${date}.`);
-  }
-
-  return { date, level: Number(level), contributions };
-}).filter((cell) => cell !== null).sort((a, b) => a.date.localeCompare(b.date));
-
-if (!totalMatch || cells.length === 0) {
-  throw new Error("GitHub contribution data could not be parsed.");
-}
-
-const total = Number(totalMatch[1].replaceAll(",", ""));
 const dayMs = 24 * 60 * 60 * 1000;
+const today = new Date();
+today.setUTCHours(0, 0, 0, 0);
+const todayIso = today.toISOString().slice(0, 10);
+const yearStart = new Date(Date.UTC(today.getUTCFullYear() - 1, today.getUTCMonth(), 1));
+const lastDayOfYearStartMonth = new Date(Date.UTC(
+  yearStart.getUTCFullYear(),
+  yearStart.getUTCMonth() + 1,
+  0,
+)).getUTCDate();
+yearStart.setUTCDate(Math.min(today.getUTCDate(), lastDayOfYearStartMonth));
+const yearStartIso = yearStart.toISOString().slice(0, 10);
+const graphqlQuery = `
+  query ProfileContributions($from: DateTime!, $to: DateTime!) {
+    viewer {
+      login
+      contributionsCollection(from: $from, to: $to) {
+        contributionCalendar {
+          totalContributions
+          weeks {
+            contributionDays {
+              date
+              contributionCount
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+const response = await fetch("https://api.github.com/graphql", {
+  method: "POST",
+  headers: {
+    Accept: "application/vnd.github+json",
+    Authorization: `Bearer ${token}`,
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    query: graphqlQuery,
+    variables: {
+      from: `${yearStartIso}T00:00:00Z`,
+      to: new Date(today.getTime() + dayMs - 1).toISOString(),
+    },
+  }),
+});
+if (!response.ok) {
+  throw new Error(`GitHub contributions request failed: ${response.status} ${response.statusText}`);
+}
+
+const payload = await response.json();
+if (payload.errors?.length) {
+  throw new Error(`GitHub contributions query failed: ${payload.errors.map(({ message }) => message).join("; ")}`);
+}
+
+if (payload.data?.viewer?.login?.toLowerCase() !== "lunoriy") {
+  throw new Error(`GitHub token must authenticate as Lunoriy; received ${payload.data?.viewer?.login ?? "no user"}.`);
+}
+
+const calendar = payload.data.viewer.contributionsCollection?.contributionCalendar;
+if (!calendar || !Number.isInteger(calendar.totalContributions)) {
+  throw new Error("GitHub contribution calendar data could not be parsed.");
+}
+
+const total = calendar.totalContributions;
+const cells = calendar.weeks.flatMap(({ contributionDays }) => contributionDays)
+  .filter(({ date }) => date >= yearStartIso && date <= todayIso)
+  .map(({ date, contributionCount }) => {
+    if (!Number.isInteger(contributionCount)) {
+      throw new Error(`Contribution count could not be parsed for ${date}.`);
+    }
+    return { date, contributions: contributionCount };
+  })
+  .sort((a, b) => a.date.localeCompare(b.date));
+
+if (cells.length === 0) {
+  throw new Error("GitHub contribution days could not be parsed.");
+}
+const calculatedTotal = cells.reduce((sum, { contributions }) => sum + contributions, 0);
+if (calculatedTotal !== total) {
+  throw new Error(`GitHub contribution counts do not match the calendar total (${calculatedTotal} vs ${total}).`);
+}
+
 const dateValue = (date) => Date.parse(`${date}T00:00:00Z`);
-const activeDates = new Set(cells.filter(({ level }) => level > 0).map(({ date }) => date));
+const activeDates = new Set(cells.filter(({ contributions }) => contributions > 0).map(({ date }) => date));
 
 let longestStreak = 0;
 let streak = 0;
@@ -55,9 +103,6 @@ for (const date of activeDates) {
   previousDate = date;
 }
 
-const today = new Date();
-today.setUTCHours(0, 0, 0, 0);
-const todayIso = today.toISOString().slice(0, 10);
 const graphStart = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth() - 3, 1));
 const lastDayOfStartMonth = new Date(Date.UTC(
   graphStart.getUTCFullYear(),

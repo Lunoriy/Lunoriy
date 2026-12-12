@@ -24,6 +24,8 @@ jobs:
           PRIVATE_GITHUB_TOKEN: ${{ secrets.PRIVATE_GITHUB_TOKEN }}
         run: node scripts/update_commit_ticker.mjs
       - name: Generate profile graphs
+        env:
+          PRIVATE_GITHUB_TOKEN: ${{ secrets.PRIVATE_GITHUB_TOKEN }}
         run: node scripts/update_profile_graphs.mjs
       - name: Commit changes
         run: |
