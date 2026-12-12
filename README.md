@@ -35,6 +35,25 @@
 ![Windows](https://img.shields.io/badge/Windows-2b2b2b?style=flat-square&logo=windows&logoColor=white)
 ![License](https://img.shields.io/github/license/Lunoriy/aniworld-rs?style=flat-square&color=2b2b2b)
 
+<img src="assets/divider.svg" width="100%" alt="">
+
+<sub>recent activity</sub>
+
+<img src="assets/commit-ticker.svg" width="760" alt="Recent GitHub commits">
+
+<table>
+<tr>
+<td align="center">
+<img src="https://github-readme-streak-stats.herokuapp.com/?user=Lunoriy&hide_border=true&background=121212&ring=ffffff&fire=ffffff&currStreakLabel=ffffff&sideLabels=ffffff&sideNums=ffffff&dates=ffffff&currStreakNum=ffffff" width="360" alt="GitHub streak">
+</td>
+<td align="center">
+<img src="https://github-readme-stats.vercel.app/api?username=Lunoriy&show_icons=true&hide_border=true&bg_color=121212&title_color=ffffff&text_color=ffffff&icon_color=ffffff" width="360" alt="GitHub stats">
+</td>
+</tr>
+</table>
+
+<img src="https://github-readme-activity-graph.vercel.app/graph?username=Lunoriy&bg_color=121212&color=ffffff&line=ffffff&point=ffffff&area=true&hide_border=true&area_color=2b2b2b" width="100%" alt="GitHub activity graph">
+
 <img src="assets/sec-music.svg" width="100%" alt="on repeat">
 
 <table>
