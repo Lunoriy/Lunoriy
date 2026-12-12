@@ -48,14 +48,14 @@
 <tr>
 <td align="center" valign="top">
 
-<sub>now playing</sub>
+
 
 [![Now playing](https://spotify-github-profile.kittinanx.com/api/view?uid=31lmbl4urflu6dto7r5rsxmbswyy&cover_image=true&theme=default&show_offline=false&background_color=121212&interchange=false&profanity=false&hide_remaster=false&bar_color=ffffff&bar_color_cover=false)](https://open.spotify.com/user/31lmbl4urflu6dto7r5rsxmbswyy)
 
 </td>
 <td align="center" valign="top">
 
-<sub>recently played</sub>
+
 
 [![Recently played](https://spotify-recently-played.jeffreyca.workers.dev/svg?user=31lmbl4urflu6dto7r5rsxmbswyy&theme=transparent&time=0&logo=0&now_playing=0&explicit=0&username=off&accent_color=ffffff&logo_color=ffffff)](https://open.spotify.com/user/31lmbl4urflu6dto7r5rsxmbswyy)
 
