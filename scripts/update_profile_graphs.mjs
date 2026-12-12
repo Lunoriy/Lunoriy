@@ -49,27 +49,34 @@ while (currentDate && activeDates.has(currentDate)) {
   currentDate = new Date(dateValue(currentDate) - dayMs).toISOString().slice(0, 10);
 }
 
-const chartLeft = 24;
-const chartRight = 744;
-const chartTop = 42;
+const chartLeft = 50;
+const chartRight = 710;
+const chartTop = 52;
 const chartBottom = 132;
 const chartHeight = chartBottom - chartTop;
 const monthLabels = new Map();
-const cumulativeLevels = [];
+const weeklyLevels = [];
 let cumulativeActivity = 0;
 const levelValues = [0, 1, 2.5, 4.5, 7];
-for (const [index, { date, level }] of cells.entries()) {
-  cumulativeActivity += levelValues[level];
-  cumulativeLevels.push(cumulativeActivity);
+for (let index = 0; index < cells.length; index += 7) {
+  const week = cells.slice(index, index + 7);
+  cumulativeActivity += week.reduce((sum, { level }) => sum + levelValues[level], 0);
+  weeklyLevels.push(cumulativeActivity);
+}
+for (const [index, { date }] of cells.entries()) {
   const monthKey = date.slice(0, 7);
   if (!monthLabels.has(monthKey)) monthLabels.set(monthKey, index);
 }
 
 const maximumActivity = cumulativeActivity || 1;
-const points = cumulativeLevels.map((value, index) => ({
-  x: chartLeft + index * (chartRight - chartLeft) / (cumulativeLevels.length - 1),
-  y: chartBottom - value / maximumActivity * chartHeight,
-}));
+const weekStep = (chartRight - chartLeft) / weeklyLevels.length;
+const points = [
+  { x: chartLeft, y: chartBottom },
+  ...weeklyLevels.map((value, index) => ({
+    x: chartLeft + (index + 1) * weekStep,
+    y: chartBottom - value / maximumActivity * (chartHeight - 12),
+  })),
+];
 const linePath = points.map(({ x, y }, index) =>
   `${index === 0 ? "M" : "L"}${x.toFixed(2)},${y.toFixed(2)}`
 ).join(" ");
@@ -84,27 +91,29 @@ const monthText = [...monthLabels.entries()].map(([monthKey, index]) => {
     month: "short",
     timeZone: "UTC",
   });
-  const x = chartLeft + index * (chartRight - chartLeft) / (cumulativeLevels.length - 1);
-  return `  <text x="${x.toFixed(2)}" y="20" class="label">${month}</text>`;
+  const x = chartLeft + Math.floor(index / 7) * weekStep;
+  return `  <text x="${x.toFixed(2)}" y="40" class="label">${month}</text>`;
 }).join("\n");
 
 const activitySvg = `<svg xmlns="http://www.w3.org/2000/svg" width="760" height="160" viewBox="0 0 760 160" role="img" aria-label="Animated cumulative GitHub activity graph, ${total} contributions in the last year">
   <style>
     .label { fill: #8c8c8c; font: 10px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .count { fill: #ffffff; font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; }
     .grid { stroke: #393c40; stroke-width: 1; opacity: .3; }
     .area { fill: #8c8c8c; }
     .line { fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .marker { fill: #ffffff; }
     @media (prefers-color-scheme: light) {
       .label { fill: #6b7076; }
+      .count { fill: #393c40; }
       .area { fill: #393c40; }
       .line { stroke: #393c40; }
       .marker { fill: #393c40; }
     }
   </style>
-  <text x="0" y="20" class="label">CUMULATIVE ACTIVITY</text>
+  <text x="${chartLeft}" y="18" class="label">CUMULATIVE ACTIVITY / LAST YEAR</text>
 ${monthText}
-  <text x="${chartRight}" y="20" text-anchor="end" class="label">${total.toLocaleString("en-US")} contributions / year</text>
+  <text x="${chartRight}" y="20" text-anchor="end" class="count">${total.toLocaleString("en-US")} contributions</text>
   <line x1="${chartLeft}" y1="${chartTop}" x2="${chartRight}" y2="${chartTop}" class="grid"/>
   <line x1="${chartLeft}" y1="${(chartTop + chartBottom) / 2}" x2="${chartRight}" y2="${(chartTop + chartBottom) / 2}" class="grid"/>
   <line x1="${chartLeft}" y1="${chartBottom}" x2="${chartRight}" y2="${chartBottom}" class="grid"/>
@@ -123,26 +132,40 @@ ${monthText}
 
 const formatDays = (days) => `${days} day${days === 1 ? "" : "s"}`;
 const metrics = [
-  { label: "CONTRIBUTIONS / YEAR", value: total.toLocaleString("en-US") },
-  { label: "CURRENT STREAK", value: formatDays(currentStreak) },
-  { label: "LONGEST / YEAR", value: formatDays(longestStreak) },
+  {
+    label: "CONTRIBUTIONS / YEAR",
+    value: total.toLocaleString("en-US"),
+    icon: '<path d="M11 5v8c0 3 2 5 5 5h5c3 0 5 2 5 5v7"/><circle cx="11" cy="5" r="3"/><circle cx="11" cy="25" r="3"/><circle cx="26" cy="30" r="3"/>',
+  },
+  {
+    label: "CURRENT STREAK",
+    value: formatDays(currentStreak),
+    icon: '<path d="M20 4c-2 7-10 9-10 18a10 10 0 0 0 20 0c0-5-3-9-8-13 0 4-2 6-4 8-2-4 0-8 2-13Z"/><path d="M20 19c-2 3-4 5-4 8a4 4 0 0 0 8 0c0-2-1-4-4-8Z"/>',
+  },
+  {
+    label: "LONGEST / YEAR",
+    value: formatDays(longestStreak),
+    icon: '<rect x="7" y="8" width="26" height="24" rx="3"/><path d="M13 5v6m14-6v6M7 15h26M13 21h5m5 0h4m-14 6h5"/>',
+  },
 ];
-const metricSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="760" height="96" viewBox="0 0 760 96" role="img" aria-label="${total} contributions, current streak ${formatDays(currentStreak)}, longest streak ${formatDays(longestStreak)}">
+const metricSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="760" height="104" viewBox="0 0 760 104" role="img" aria-label="${total} contributions, current streak ${formatDays(currentStreak)}, longest streak ${formatDays(longestStreak)}">
   <style>
-    .label { fill: #8c8c8c; font: 10px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 1.4px; }
-    .value { fill: #ffffff; font: 28px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .label { fill: #8c8c8c; font: 9px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 1px; }
+    .value { fill: #ffffff; font: 24px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .icon { fill: none; stroke: #d0d0d0; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
     .divider { stroke: #393c40; stroke-width: 1; }
     @media (prefers-color-scheme: light) {
       .label { fill: #6b7076; }
       .value { fill: #393c40; }
+      .icon { stroke: #393c40; }
     }
   </style>
-  <line x1="253" y1="14" x2="253" y2="82" class="divider"/>
-  <line x1="507" y1="14" x2="507" y2="82" class="divider"/>
-${metrics.map(({ label, value }, index) => {
-  const x = 126 + index * 254;
+  <line x1="253" y1="16" x2="253" y2="88" class="divider"/>
+  <line x1="507" y1="16" x2="507" y2="88" class="divider"/>
+${metrics.map(({ label, value, icon }, index) => {
+  const center = 126 + index * 254;
   const delay = (index * 0.35).toFixed(2);
-  return `  <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="${delay}s" dur="0.8s" fill="freeze"/><text x="${x}" y="38" text-anchor="middle" class="label">${label}</text><text x="${x}" y="72" text-anchor="middle" class="value">${value}</text></g>`;
+  return `  <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="${delay}s" dur="0.8s" fill="freeze"/><g transform="translate(${center - 94} 34)" class="icon">${icon}</g><text x="${center + 24}" y="42" text-anchor="middle" class="label">${label}</text><text x="${center + 24}" y="72" text-anchor="middle" class="value">${value}</text></g>`;
 }).join("\n")}
 </svg>`;
 

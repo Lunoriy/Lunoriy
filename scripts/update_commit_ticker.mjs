@@ -76,24 +76,29 @@ const items = tickerItems.map(escapeXml).join("     ·     ");
 const sequence = `${items}     ·     `;
 const repeated = `${sequence}${items}     ·     `;
 const sequenceWidth = Math.ceil(Array.from(sequence).length * 7.8);
-const duration = Math.max(24, sequenceWidth / 45).toFixed(1);
+const duration = Math.max(36, sequenceWidth / 30).toFixed(1);
 
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="760" height="48" viewBox="0 0 760 48" role="img" aria-label="Latest 25 GitHub commits">
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="760" height="60" viewBox="0 0 760 60" role="img" aria-label="Latest ${commits.length} GitHub commits">
   <defs>
-    <clipPath id="clip"><rect width="760" height="48" rx="0"/></clipPath>
+    <clipPath id="clip"><rect width="760" height="60" rx="0"/></clipPath>
     <style>
       .ticker { fill: #ffffff; }
+      .ticker-label { fill: #8c8c8c; font: 10px ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing: 1.5px; }
       @media (prefers-color-scheme: light) {
         .ticker { fill: #393c40; }
+        .ticker-label { fill: #6b7076; }
       }
     </style>
   </defs>
+  <text class="ticker-label" x="0" y="14">LATEST ${commits.length} COMMITS</text>
   <g clip-path="url(#clip)">
-    <text class="ticker" x="0" y="31" textLength="${sequenceWidth * 2}" lengthAdjust="spacing" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" letter-spacing="0.4">
-      <animate attributeName="x" from="0" to="-${sequenceWidth}" dur="${duration}s" repeatCount="indefinite"/>
+    <g>
+      <animateTransform attributeName="transform" type="translate" from="0 0" to="-${sequenceWidth} 0" dur="${duration}s" repeatCount="indefinite"/>
+      <text class="ticker" x="0" y="46" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" letter-spacing="0.4">
       <animate attributeName="opacity" from="0" to="1" begin="0s" dur="1.8s" fill="freeze"/>
       ${repeated.trimEnd()}
-    </text>
+      </text>
+    </g>
   </g>
 </svg>`;
 
