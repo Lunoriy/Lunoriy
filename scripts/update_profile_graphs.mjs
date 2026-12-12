@@ -7,10 +7,31 @@ if (!response.ok) {
 
 const html = await response.text();
 const totalMatch = html.match(/<h2[^>]*>([\s\S]*?)<\/h2>/i)?.[1]?.match(/([\d,]+)\s*contributions/i);
-const cells = Array.from(
-  html.matchAll(/<td[^>]*data-date="(\d{4}-\d{2}-\d{2})"[^>]*data-level="([0-4])"[^>]*>/g),
-  ([, date, level]) => ({ date, level: Number(level) }),
-).sort((a, b) => a.date.localeCompare(b.date));
+const contributionCounts = new Map(
+  Array.from(html.matchAll(/<tool-tip\b[^>]*\bfor="([^"]+)"[^>]*>([\s\S]*?)<\/tool-tip>/gi), ([, id, label]) => {
+    const countMatch = label.match(/([\d,]+)\s+contributions?/i);
+    if (countMatch) return [id, Number(countMatch[1].replaceAll(",", ""))];
+    if (/^\s*No contributions\b/i.test(label)) return [id, 0];
+    return null;
+  }).filter((entry) => entry !== null),
+);
+const cells = Array.from(html.matchAll(/<td\b[^>]*>/g), ([tag]) => {
+  const date = tag.match(/\bdata-date="(\d{4}-\d{2}-\d{2})"/)?.[1];
+  if (!date) return null;
+
+  const id = tag.match(/\bid="([^"]+)"/)?.[1];
+  const level = tag.match(/\bdata-level="([0-4])"/)?.[1];
+  if (!id || level === undefined) {
+    throw new Error(`Contribution cell data could not be parsed for ${date}.`);
+  }
+
+  const contributions = contributionCounts.get(id);
+  if (contributions === undefined) {
+    throw new Error(`Contribution count could not be parsed for ${date}.`);
+  }
+
+  return { date, level: Number(level), contributions };
+}).filter((cell) => cell !== null).sort((a, b) => a.date.localeCompare(b.date));
 
 if (!totalMatch || cells.length === 0) {
   throw new Error("GitHub contribution data could not be parsed.");
@@ -37,6 +58,16 @@ for (const date of activeDates) {
 const today = new Date();
 today.setUTCHours(0, 0, 0, 0);
 const todayIso = today.toISOString().slice(0, 10);
+const graphStart = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth() - 3, 1));
+const lastDayOfStartMonth = new Date(Date.UTC(
+  graphStart.getUTCFullYear(),
+  graphStart.getUTCMonth() + 1,
+  0,
+)).getUTCDate();
+graphStart.setUTCDate(Math.min(today.getUTCDate(), lastDayOfStartMonth));
+const graphStartIso = graphStart.toISOString().slice(0, 10);
+const graphCells = cells.filter(({ date }) => date >= graphStartIso && date <= todayIso);
+const graphTotal = graphCells.reduce((sum, { contributions }) => sum + contributions, 0);
 const yesterdayIso = new Date(today.getTime() - dayMs).toISOString().slice(0, 10);
 let currentDate = activeDates.has(todayIso)
   ? todayIso
@@ -54,18 +85,46 @@ const chartRight = 710;
 const chartTop = 52;
 const chartBottom = 132;
 const chartHeight = chartBottom - chartTop;
-const monthLabels = new Map();
+const firstWeek = new Date(dateValue(graphStartIso));
+firstWeek.setUTCDate(firstWeek.getUTCDate() - firstWeek.getUTCDay());
+const lastWeek = new Date(today);
+lastWeek.setUTCDate(lastWeek.getUTCDate() - lastWeek.getUTCDay());
+const weeklyActivity = [];
+for (const weekStart = new Date(firstWeek); weekStart <= lastWeek; weekStart.setUTCDate(weekStart.getUTCDate() + 7)) {
+  weeklyActivity.push({
+    date: weekStart.toISOString().slice(0, 10),
+    contributions: 0,
+  });
+}
+const weeklyActivityByDate = new Map(weeklyActivity.map((week, index) => [week.date, index]));
+for (const { date, contributions } of graphCells) {
+  const weekStart = new Date(dateValue(date));
+  weekStart.setUTCDate(weekStart.getUTCDate() - weekStart.getUTCDay());
+  const weekIndex = weeklyActivityByDate.get(weekStart.toISOString().slice(0, 10));
+  if (weekIndex !== undefined) weeklyActivity[weekIndex].contributions += contributions;
+}
+
+const monthLabels = [];
+const startDate = new Date(dateValue(graphStartIso));
+const monthCursor = new Date(Date.UTC(startDate.getUTCFullYear(), startDate.getUTCMonth(), 1));
+while (monthCursor <= today) {
+  const labelDate = monthCursor < startDate ? graphStartIso : monthCursor.toISOString().slice(0, 10);
+  const month = new Date(`${labelDate}T00:00:00Z`).toLocaleString("en-US", {
+    month: "short",
+    timeZone: "UTC",
+  });
+  const elapsedDays = (dateValue(labelDate) - dateValue(graphStartIso)) / dayMs;
+  const rangeDays = (dateValue(todayIso) - dateValue(graphStartIso)) / dayMs || 1;
+  const x = chartLeft + elapsedDays / rangeDays * (chartRight - chartLeft);
+  monthLabels.push(`  <text x="${x.toFixed(2)}" y="40" class="label">${month}</text>`);
+  monthCursor.setUTCMonth(monthCursor.getUTCMonth() + 1);
+}
+
 const weeklyLevels = [];
 let cumulativeActivity = 0;
-const levelValues = [0, 1, 2.5, 4.5, 7];
-for (let index = 0; index < cells.length; index += 7) {
-  const week = cells.slice(index, index + 7);
-  cumulativeActivity += week.reduce((sum, { level }) => sum + levelValues[level], 0);
+for (const week of weeklyActivity) {
+  cumulativeActivity += week.contributions;
   weeklyLevels.push(cumulativeActivity);
-}
-for (const [index, { date }] of cells.entries()) {
-  const monthKey = date.slice(0, 7);
-  if (!monthLabels.has(monthKey)) monthLabels.set(monthKey, index);
 }
 
 const maximumActivity = cumulativeActivity || 1;
@@ -85,17 +144,9 @@ const pathLength = points.slice(1).reduce((length, point, index) => {
   const previous = points[index];
   return length + Math.hypot(point.x - previous.x, point.y - previous.y);
 }, 0).toFixed(2);
-const monthText = [...monthLabels.entries()].map(([monthKey, index]) => {
-  const date = `${monthKey}-01`;
-  const month = new Date(`${date}T00:00:00Z`).toLocaleString("en-US", {
-    month: "short",
-    timeZone: "UTC",
-  });
-  const x = chartLeft + Math.floor(index / 7) * weekStep;
-  return `  <text x="${x.toFixed(2)}" y="40" class="label">${month}</text>`;
-}).join("\n");
+const monthText = monthLabels.join("\n");
 
-const activitySvg = `<svg xmlns="http://www.w3.org/2000/svg" width="760" height="160" viewBox="0 0 760 160" role="img" aria-label="Animated cumulative GitHub activity graph, ${total} contributions in the last year">
+const activitySvg = `<svg xmlns="http://www.w3.org/2000/svg" width="760" height="160" viewBox="0 0 760 160" role="img" aria-label="Animated cumulative GitHub activity graph, ${graphTotal} contributions in the last three months">
   <style>
     .label { fill: #8c8c8c; font: 10px ui-monospace, SFMono-Regular, Menlo, monospace; }
     .count { fill: #ffffff; font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; }
@@ -111,9 +162,9 @@ const activitySvg = `<svg xmlns="http://www.w3.org/2000/svg" width="760" height=
       .marker { fill: #393c40; }
     }
   </style>
-  <text x="${chartLeft}" y="18" class="label">CUMULATIVE ACTIVITY / LAST YEAR</text>
+  <text x="${chartLeft}" y="18" class="label">CUMULATIVE ACTIVITY / LAST 3 MONTHS</text>
 ${monthText}
-  <text x="${chartRight}" y="20" text-anchor="end" class="count">${total.toLocaleString("en-US")} contributions</text>
+  <text x="${chartRight}" y="20" text-anchor="end" class="count">${graphTotal.toLocaleString("en-US")} contributions</text>
   <line x1="${chartLeft}" y1="${chartTop}" x2="${chartRight}" y2="${chartTop}" class="grid"/>
   <line x1="${chartLeft}" y1="${(chartTop + chartBottom) / 2}" x2="${chartRight}" y2="${(chartTop + chartBottom) / 2}" class="grid"/>
   <line x1="${chartLeft}" y1="${chartBottom}" x2="${chartRight}" y2="${chartBottom}" class="grid"/>
