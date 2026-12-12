@@ -56,6 +56,6 @@ A native Rust rewrite of AniWorld Downloader for aniworld.to and serienstream.to
 
 <div align="center">
 
-[![Spotify recently played](https://spotify-recently-played-readme.vercel.app/api?user=31lmbl4urflu6dto7r5rsxmbswyy&count=5&unique=true)](https://open.spotify.com/user/31lmbl4urflu6dto7r5rsxmbswyy)
+[![Spotify recently played](https://spotify-recently-played.jeffreyca.workers.dev/svg?user=31lmbl4urflu6dto7r5rsxmbswyy&theme=transparent&time=0&logo=0&now_playing=0&explicit=0&username=off&accent_color=ffffff&logo_color=ffffff)](https://open.spotify.com/user/31lmbl4urflu6dto7r5rsxmbswyy)
 
 </div>
