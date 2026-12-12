@@ -22,6 +22,16 @@
 </tr>
 </table>
 
+<img src="assets/divider.svg" width="100%" alt="">
+
+<sub>recent activity</sub>
+
+<img src="assets/commit-ticker.svg" width="760" alt="Recent GitHub commits">
+
+<img src="https://github-readme-streak-stats.herokuapp.com/?user=Lunoriy&hide_border=true&background=00000000&ring=ffffff&fire=ffffff&currStreakLabel=ffffff&sideLabels=ffffff&sideNums=ffffff&dates=ffffff&currStreakNum=ffffff" width="760" alt="GitHub streak">
+
+<img src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=Lunoriy&bg_color=00000000&color=ffffff&line=ffffff&point=ffffff&area=true&hide_border=true&area_color=2b2b2b" width="100%" alt="GitHub activity graph">
+
 <img src="assets/sec-project.svg" width="100%" alt="aniworld-rs">
 
 <sub>native rust downloader  ·  tui  ·  web ui  ·  one binary</sub>
@@ -34,16 +44,6 @@
 ![Linux](https://img.shields.io/badge/Linux-2b2b2b?style=flat-square&logo=linux&logoColor=white)
 ![Windows](https://img.shields.io/badge/Windows-2b2b2b?style=flat-square&logo=windows&logoColor=white)
 ![License](https://img.shields.io/github/license/Lunoriy/aniworld-rs?style=flat-square&color=2b2b2b)
-
-<img src="assets/divider.svg" width="100%" alt="">
-
-<sub>recent activity</sub>
-
-<img src="assets/commit-ticker.svg" width="760" alt="Recent GitHub commits">
-
-<img src="https://github-readme-streak-stats.herokuapp.com/?user=Lunoriy&hide_border=true&background=00000000&ring=ffffff&fire=ffffff&currStreakLabel=ffffff&sideLabels=ffffff&sideNums=ffffff&dates=ffffff&currStreakNum=ffffff" width="760" alt="GitHub streak">
-
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=Lunoriy&bg_color=00000000&color=ffffff&line=ffffff&point=ffffff&area=true&hide_border=true&area_color=2b2b2b" width="100%" alt="GitHub activity graph">
 
 <img src="assets/sec-music.svg" width="100%" alt="on repeat">
 
