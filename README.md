@@ -25,7 +25,7 @@
 
 <img src="assets/sec-series.svg" width="100%" alt="rascal does not dream" loading="lazy">
 
-<img src="assets/mai-lineup.png" width="760" alt="Mai Sakurajima in five styles" loading="lazy">
+<img src="assets/mai-lineup.svg" width="760" alt="Mai Sakurajima in five styles" loading="lazy">
 
 <img src="assets/commit-ticker-25.svg" width="760" alt="Recent GitHub commits" loading="lazy">
 
