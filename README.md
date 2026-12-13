@@ -54,7 +54,7 @@
 
 <img src="assets/divider.svg" width="100%" alt="" loading="lazy">
 
-<img src="assets/mai-face.png" width="44" alt="Mai Sakurajima" loading="lazy">
+<img src="assets/mai-face.svg" width="44" alt="Mai Sakurajima" loading="lazy">
 
 <sub>i use arch, btw  ·  mai approves</sub>
 
