@@ -29,10 +29,22 @@ jobs:
         env:
           PRIVATE_GITHUB_TOKEN: ${{ secrets.PRIVATE_GITHUB_TOKEN }}
         run: node scripts/update_profile_graphs.mjs
+      - name: Generate custom Spotify Now Playing card
+        env:
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+          SPOTIFY_REFRESH_TOKEN: ${{ secrets.SPOTIFY_REFRESH_TOKEN }}
+        run: |
+          if [ -z "$SPOTIFY_CLIENT_ID" ] || [ -z "$SPOTIFY_CLIENT_SECRET" ] || [ -z "$SPOTIFY_REFRESH_TOKEN" ]; then
+            echo "::notice title=Spotify player::Set SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET, and SPOTIFY_REFRESH_TOKEN to enable the custom player."
+            exit 0
+          fi
+          node scripts/update_spotify_now_playing.mjs
       - name: Commit changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add README.md assets/commit-ticker-25.svg assets/profile-activity.svg assets/profile-streak.svg
+          if [ -f assets/spotify-now-playing.svg ]; then git add assets/spotify-now-playing.svg; fi
           git diff --cached --quiet || git commit -m "Update profile visuals [skip ci]"
           git push
