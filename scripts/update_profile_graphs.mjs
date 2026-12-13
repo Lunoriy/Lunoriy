@@ -1,4 +1,5 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 
 const token = process.env.PRIVATE_GITHUB_TOKEN;
 if (!token) {
@@ -268,7 +269,21 @@ ${metrics.map(({ label, value, icon }, index) => {
 </svg>`;
 
 await mkdir("assets", { recursive: true });
+let readme = await readFile("README.md", "utf8");
+for (const [name, svg] of [
+  ["profile-streak", metricSvg],
+  ["profile-activity", activitySvg],
+]) {
+  const source = new RegExp(`src="assets/${name}\\.svg(?:\\?v=[^"]*)?"`);
+  if (!source.test(readme)) {
+    throw new Error(`README does not reference assets/${name}.svg.`);
+  }
+  const version = createHash("sha256").update(svg).digest("hex").slice(0, 12);
+  readme = readme.replace(source, `src="assets/${name}.svg?v=${version}"`);
+}
+
 await Promise.all([
   writeFile("assets/profile-activity.svg", activitySvg),
   writeFile("assets/profile-streak.svg", metricSvg),
+  writeFile("README.md", readme),
 ]);

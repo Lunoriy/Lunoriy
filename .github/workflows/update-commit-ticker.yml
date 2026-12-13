@@ -31,6 +31,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/commit-ticker-25.svg assets/profile-activity.svg assets/profile-streak.svg
+          git add README.md assets/commit-ticker-25.svg assets/profile-activity.svg assets/profile-streak.svg
           git diff --cached --quiet || git commit -m "Update profile visuals [skip ci]"
           git push
