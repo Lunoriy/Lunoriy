@@ -44,26 +44,11 @@
 
 <img src="assets/sec-music.svg" width="100%" alt="on repeat" loading="lazy">
 
-<table>
-<tr>
-<td align="center" valign="top">
-
-
-
 <img src="assets/now-playing-label.svg" width="100%" alt="Now Playing" loading="lazy">
 
-<a href="https://open.spotify.com/user/31lmbl4urflu6dto7r5rsxmbswyy"><img src="https://spotify-github-profile.kittinanx.com/api/view?uid=31lmbl4urflu6dto7r5rsxmbswyy&amp;cover_image=true&amp;theme=novatorem&amp;show_offline=false&amp;interchange=false&amp;profanity=false&amp;hide_remaster=false&amp;bar_color=00000000&amp;bar_color_cover=false" alt="Now playing" loading="lazy"></a>
+<a href="https://open.spotify.com/user/31lmbl4urflu6dto7r5rsxmbswyy"><img src="https://spotify-recently-played.jeffreyca.workers.dev/svg?user=31lmbl4urflu6dto7r5rsxmbswyy&amp;count=1&amp;width=760&amp;theme=transparent&amp;art=1&amp;header=0&amp;logo=0&amp;profile=off&amp;username=off&amp;avatar=0&amp;time=0&amp;now_playing=1&amp;progress=0&amp;explicit=0&amp;duration=0&amp;album=0&amp;accent_color=00000000&amp;logo_color=ffffff" width="100%" alt="Now playing" loading="lazy"></a>
 
-</td>
-<td align="center" valign="top">
-
-
-
-<a href="https://open.spotify.com/user/31lmbl4urflu6dto7r5rsxmbswyy"><img src="https://spotify-recently-played.jeffreyca.workers.dev/svg?user=31lmbl4urflu6dto7r5rsxmbswyy&amp;theme=transparent&amp;time=0&amp;logo=0&amp;now_playing=0&amp;explicit=0&amp;username=off&amp;accent_color=ffffff&amp;logo_color=ffffff" alt="Recently played" loading="lazy"></a>
-
-</td>
-</tr>
-</table>
+<a href="https://open.spotify.com/user/31lmbl4urflu6dto7r5rsxmbswyy"><img src="https://spotify-recently-played.jeffreyca.workers.dev/svg?user=31lmbl4urflu6dto7r5rsxmbswyy&amp;width=760&amp;theme=transparent&amp;time=0&amp;logo=0&amp;now_playing=0&amp;explicit=0&amp;username=off&amp;accent_color=ffffff&amp;logo_color=ffffff" width="100%" alt="Recently played" loading="lazy"></a>
 
 <img src="assets/divider.svg" width="100%" alt="" loading="lazy">
 
