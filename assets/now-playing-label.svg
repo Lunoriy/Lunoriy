@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="320" height="24" viewBox="0 0 320 24" role="img" aria-label="Now Playing">
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="32" viewBox="0 0 320 32" role="img" aria-label="Now Playing">
   <style>
     text {
       fill: #24272b;
@@ -9,5 +9,5 @@
       text { fill: #ffffff; }
     }
   </style>
-  <text x="160" y="16" text-anchor="middle">NOW PLAYING</text>
+  <text x="160" y="21" text-anchor="middle">NOW PLAYING</text>
 </svg>
