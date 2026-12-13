@@ -23,6 +23,10 @@
 </table>
 
 
+<img src="assets/sec-series.svg" width="100%" alt="rascal does not dream" loading="lazy">
+
+<img src="assets/mai-lineup.png" width="760" alt="Mai Sakurajima in five styles" loading="lazy">
+
 <img src="assets/commit-ticker-25.svg" width="760" alt="Recent GitHub commits" loading="lazy">
 
 <img src="assets/profile-streak.svg?v=01e23e03b041" width="760" alt="GitHub contribution streaks" loading="lazy">
@@ -50,6 +54,8 @@
 
 <img src="assets/divider.svg" width="100%" alt="" loading="lazy">
 
-<sub>i use arch, btw</sub>
+<img src="assets/mai-face.png" width="44" alt="Mai Sakurajima" loading="lazy">
+
+<sub>i use arch, btw  ·  mai approves</sub>
 
 </div>
