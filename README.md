@@ -35,8 +35,6 @@
 
 <a href="https://github.com/Lunoriy/aniworld-rs"><img src="assets/terminal.svg" width="100%" alt="aniworld-rs terminal dashboard" loading="lazy"></a>
 
-<a href="https://github.com/Lunoriy/aniworld-rs"><img src="assets/web-ui.png" width="70%" alt="aniworld-rs web ui" loading="lazy"></a>
-
 ![Rust](https://img.shields.io/badge/Rust-2b2b2b?style=flat-square&logo=rust&logoColor=white)
 ![Linux](https://img.shields.io/badge/Linux-2b2b2b?style=flat-square&logo=linux&logoColor=white)
 ![Windows](https://img.shields.io/badge/Windows-2b2b2b?style=flat-square&logo=windows&logoColor=white)
