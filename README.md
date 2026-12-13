@@ -50,7 +50,7 @@
 
 
 
-<p align="center"><strong>NOW PLAYING</strong></p>
+<img src="assets/now-playing-label.svg" width="100%" alt="Now Playing" loading="lazy">
 
 <a href="https://open.spotify.com/user/31lmbl4urflu6dto7r5rsxmbswyy"><img src="https://spotify-github-profile.kittinanx.com/api/view?uid=31lmbl4urflu6dto7r5rsxmbswyy&amp;cover_image=true&amp;theme=natemoo-re&amp;show_offline=false&amp;interchange=false&amp;profanity=false&amp;hide_remaster=false&amp;bar_color=ffffff&amp;bar_color_cover=false" alt="Now playing" loading="lazy"></a>
 
