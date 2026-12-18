@@ -9,16 +9,6 @@
 ![Git](https://img.shields.io/badge/Git-2b2b2b?style=flat-square&logo=git&logoColor=white)
 ![GitHub](https://img.shields.io/badge/GitHub-2b2b2b?style=flat-square&logo=github&logoColor=white)
 
-<img src="assets/sec-wife.svg" width="100%" alt="my wife" loading="lazy">
-
-<table>
-<tr>
-<td width="230" align="center" valign="middle">
-<img src="assets/banner.png" width="190" alt="Mai Sakurajima" loading="lazy">
-</td>
-<td valign="middle">
-
-</table>
 
 
 <img src="assets/sec-series.svg" width="100%" alt="rascal does not dream" loading="lazy">
