@@ -17,9 +17,7 @@
 <img src="assets/banner.png" width="190" alt="Mai Sakurajima" loading="lazy">
 </td>
 <td valign="middle">
-<img src="assets/wife.svg" width="100%" alt="Mai Sakurajima, my wife" loading="lazy">
-</td>
-</tr>
+
 </table>
 
 
