@@ -17,9 +17,9 @@
   </style>
   <text x="50" y="18" class="label">CUMULATIVE ACTIVITY / LAST 3 MONTHS</text>
   <text x="50.00" y="40" class="label">Sep</text>
-  <text x="115.27" y="40" class="label">Oct</text>
-  <text x="340.11" y="40" class="label">Nov</text>
-  <text x="557.69" y="40" class="label">Dec</text>
+  <text x="108.02" y="40" class="label">Oct</text>
+  <text x="332.86" y="40" class="label">Nov</text>
+  <text x="550.44" y="40" class="label">Dec</text>
   <text x="710" y="20" text-anchor="end" class="count">2,716 contributions</text>
   <line x1="50" y1="52" x2="710" y2="52" class="grid"/>
   <line x1="50" y1="92" x2="710" y2="92" class="grid"/>
