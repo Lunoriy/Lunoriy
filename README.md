@@ -11,33 +11,39 @@
 ![Git](https://img.shields.io/badge/Git-2b2b2b?style=flat-square&logo=git&logoColor=white)
 ![GitHub](https://img.shields.io/badge/GitHub-2b2b2b?style=flat-square&logo=github&logoColor=white)
 
-<img src="assets/mai-shows.svg" width="100%" alt="Mai Sakurajima points at a screen with my projects">
+<img src="assets/sec-series.svg" width="100%" alt="rascal does not dream">
+
+<img src="assets/mai-lineup.svg" width="760" alt="Mai Sakurajima in five styles">
 
 <img src="assets/sec-projects.svg" width="100%" alt="projects" loading="lazy">
 
-<a href="https://github.com/Lunoriy/liquid-glass"><img src="assets/card-liquid-glass.svg" width="100%" alt="Liquid Glass: a complete glass look for GNOME Shell" loading="lazy"></a>
+<a href="https://github.com/Lunoriy/liquid-glass"><img src="assets/shots/liquid-glass.webp" width="100%" alt="Liquid Glass on a GNOME desktop" loading="lazy"></a>
 
-<a href="https://github.com/Lunoriy/Lunoriyfin"><img src="assets/card-lunoriyfin.svg" width="100%" alt="Lunoriyfin: series, music and books in one native app" loading="lazy"></a>
+**[liquid glass](https://github.com/Lunoriy/liquid-glass)**<br>
+<sub>glass theme for GNOME Shell 51: dock, widgets, music pill, GTK, Firefox, kitty and icons</sub>
 
-<a href="https://github.com/Lunoriy/Lunoriy-Chat"><img src="assets/card-chat.svg" width="100%" alt="Lunoriy Chat: several Claude and ChatGPT accounts in one native window" loading="lazy"></a>
+<br>
 
-<a href="https://github.com/Lunoriy/aniworld-app"><img src="assets/card-aniworld-app.svg" width="100%" alt="AniWorld App: search, download and watch series in one native window" loading="lazy"></a>
+<a href="https://github.com/Lunoriy/Lunoriy-Deck"><img src="assets/shots/deck.webp" width="88%" alt="The window of Lunoriy Deck" loading="lazy"></a>
 
-<a href="https://github.com/Lunoriy/AngelOS"><img src="assets/card-angelos.svg" width="49%" alt="AngelOS: my own x86-64 kernel in Rust" loading="lazy"></a>
-<a href="https://github.com/Lunoriy/AngelOS-X"><img src="assets/card-angelos-x.svg" width="49%" alt="AngelOS X: a terminal-first system based on Arch" loading="lazy"></a>
+**[lunoriy deck](https://github.com/Lunoriy/Lunoriy-Deck)**<br>
+<sub>native Stream Deck Mini app for Linux with live glass keys</sub>
 
-<a href="https://github.com/Lunoriy/Lunoriy-Deck"><img src="assets/card-deck.svg" width="49%" alt="Lunoriy Deck: live glass keys for the Stream Deck Mini" loading="lazy"></a>
-<a href="https://github.com/Lunoriy/Pods"><img src="assets/card-pods.svg" width="49%" alt="Pods: AirPods control and iPhone mirroring for Linux" loading="lazy"></a>
+<br>
 
-<a href="https://github.com/Lunoriy/Lunoriy-Share"><img src="assets/card-share.svg" width="49%" alt="Lunoriy Share: one folder on two computers" loading="lazy"></a>
-<a href="https://github.com/Lunoriy/Lunoriy-Remote"><img src="assets/card-remote.svg" width="49%" alt="Lunoriy Remote: see and control the screen of a friend" loading="lazy"></a>
+<a href="https://github.com/Lunoriy/Pods"><img src="assets/shots/pods-home.webp" width="31%" alt="Pods: AirPods" loading="lazy"></a>
+<a href="https://github.com/Lunoriy/Pods"><img src="assets/shots/pods-controls.webp" width="31%" alt="Pods: controls" loading="lazy"></a>
+<a href="https://github.com/Lunoriy/Pods"><img src="assets/shots/pods-iphone.webp" width="31%" alt="Pods: iPhone" loading="lazy"></a>
 
-<a href="https://github.com/Lunoriy/lunoriy-ssd"><img src="assets/card-ssd.svg" width="49%" alt="Lunoriy SSD: health, speed and care for Samsung NVMe drives" loading="lazy"></a>
-<a href="https://github.com/Lunoriy/hddctl"><img src="assets/card-hddctl.svg" width="49%" alt="hddctl: a pool of sleeping hard drives" loading="lazy"></a>
+**[pods](https://github.com/Lunoriy/Pods)**<br>
+<sub>AirPods control and iPhone mirroring for Linux</sub>
 
-<img src="assets/sec-series.svg" width="100%" alt="rascal does not dream" loading="lazy">
+<br>
 
-<img src="assets/mai-beach.svg" width="100%" alt="Mai Sakurajima runs along the beach at dusk" loading="lazy">
+<a href="https://github.com/Lunoriy/lunoriy-ssd"><img src="assets/shots/ssd.webp" width="88%" alt="The window of Lunoriy SSD" loading="lazy"></a>
+
+**[lunoriy ssd](https://github.com/Lunoriy/lunoriy-ssd)**<br>
+<sub>health, speed and care for Samsung NVMe drives on Linux</sub>
 
 <img src="assets/sec-numbers.svg" width="100%" alt="numbers" loading="lazy">
 
@@ -57,6 +63,8 @@
 
 <img src="assets/divider.svg" width="100%" alt="" loading="lazy">
 
-<img src="assets/mai-footer.svg" width="420" alt="i use arch, btw. mai approves" loading="lazy">
+<img src="assets/mai-face.svg" width="44" alt="Mai Sakurajima" loading="lazy">
+
+<sub>i use arch, btw  ·  mai approves</sub>
 
 </div>
