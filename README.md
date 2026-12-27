@@ -17,9 +17,9 @@
 
 <img src="assets/commit-ticker-25.svg" width="760" alt="Recent GitHub commits" loading="lazy">
 
-<img src="assets/profile-streak.svg?v=fcee24329a24" width="760" alt="GitHub contribution streaks" loading="lazy">
+<img src="assets/profile-streak.svg?v=e3980a3f7045" width="760" alt="GitHub contribution streaks" loading="lazy">
 
-<img src="assets/profile-activity.svg?v=a0b79ab952ac" width="100%" alt="GitHub activity graph" loading="lazy">
+<img src="assets/profile-activity.svg?v=9b1448a1d982" width="100%" alt="GitHub activity graph" loading="lazy">
 
 <img src="assets/sec-project.svg" width="100%" alt="aniworld-rs" loading="lazy">
 
