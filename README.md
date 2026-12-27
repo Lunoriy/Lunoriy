@@ -21,6 +21,8 @@
 
 <a href="https://github.com/Lunoriy/Lunoriy-Chat"><img src="assets/card-chat.svg" width="100%" alt="Lunoriy Chat: several Claude and ChatGPT accounts in one native window" loading="lazy"></a>
 
+<a href="https://github.com/Lunoriy/aniworld-app"><img src="assets/card-aniworld-app.svg" width="100%" alt="AniWorld App: search, download and watch series in one native window" loading="lazy"></a>
+
 <a href="https://github.com/Lunoriy/AngelOS"><img src="assets/card-angelos.svg" width="49%" alt="AngelOS: my own x86-64 kernel in Rust" loading="lazy"></a>
 <a href="https://github.com/Lunoriy/AngelOS-X"><img src="assets/card-angelos-x.svg" width="49%" alt="AngelOS X: a terminal-first system based on Arch" loading="lazy"></a>
 
@@ -32,9 +34,6 @@
 
 <a href="https://github.com/Lunoriy/lunoriy-ssd"><img src="assets/card-ssd.svg" width="49%" alt="Lunoriy SSD: health, speed and care for Samsung NVMe drives" loading="lazy"></a>
 <a href="https://github.com/Lunoriy/hddctl"><img src="assets/card-hddctl.svg" width="49%" alt="hddctl: a pool of sleeping hard drives" loading="lazy"></a>
-
-<a href="https://github.com/Lunoriy/aniworld-rs"><img src="assets/card-aniworld-rs.svg" width="49%" alt="aniworld-rs: native Rust downloader" loading="lazy"></a>
-<a href="https://github.com/Lunoriy/aniworld-app"><img src="assets/card-aniworld-app.svg" width="49%" alt="AniWorld App: a native glass window for aniworld-rs" loading="lazy"></a>
 
 <img src="assets/sec-series.svg" width="100%" alt="rascal does not dream" loading="lazy">
 
