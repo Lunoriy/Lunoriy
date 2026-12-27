@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="44" viewBox="0 0 900 44" font-family="'JetBrains Mono','Fira Code','SF Mono',Consolas,monospace">
+<defs><style>.d{fill:#bdbdbd}.e{stop-color:#8c8c8c}.n{fill:#d0d0d0}@media (prefers-color-scheme:light){.d{fill:#444}.n{fill:#333}}</style>
+<linearGradient id="l"><stop offset="0" class="e" stop-opacity="0"/><stop offset="1" class="e"/></linearGradient><linearGradient id="r"><stop offset="0" class="e"/><stop offset="1" class="e" stop-opacity="0"/></linearGradient></defs>
+<rect x="60" y="21.5" width="312" height="1" fill="url(#l)"/><rect x="528" y="21.5" width="312" height="1" fill="url(#r)"/>
+<circle class="d" cy="22" r="2.5" opacity="0"><animate attributeName="cx" values="60;372" dur="2.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" dur="2.5s" repeatCount="indefinite"/></circle>
+<circle class="d" cy="22" r="2.5" opacity="0"><animate attributeName="cx" values="528;840" dur="2.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" dur="2.5s" repeatCount="indefinite"/></circle>
+<text class="n" x="454" y="28" text-anchor="middle" font-size="15" font-weight="700" letter-spacing="8">NUMBERS</text></svg>
