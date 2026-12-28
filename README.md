@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/show/hero.svg?v=84f8d62913" width="100%" alt="Lunoriy">
+<img src="assets/show/hero-84f8d629.svg" width="100%" alt="Lunoriy">
 
 [![Spotify](https://img.shields.io/badge/Spotify-Profile-dc4c5a?style=flat-square&labelColor=dc4c5a&logo=spotify&logoColor=white)](https://open.spotify.com/user/31lmbl4urflu6dto7r5rsxmbswyy)
 ![Views](https://komarev.com/ghpvc/?username=Lunoriy&style=flat-square&color=dd8442&labelColor=dd8442&label=views)
@@ -13,33 +13,33 @@
 
 <br>
 
-<a href="https://github.com/Lunoriy/liquid-glass"><img src="assets/show/ep1.svg?v=8afb8b151d" width="100%" alt="Episode 1: Rascal Does Not Dream of Liquid Glass"></a>
+<a href="https://github.com/Lunoriy/liquid-glass"><img src="assets/show/ep1-8afb8b15.svg" width="100%" alt="Episode 1: Rascal Does Not Dream of Liquid Glass"></a>
 
 **[liquid glass](https://github.com/Lunoriy/liquid-glass)** · a complete glass theme for GNOME Shell 51: dock, widgets, music pill, GTK, Firefox, kitty and icons
 
 <br>
 
-<a href="https://github.com/Lunoriy/Lunoriy-Deck"><img src="assets/show/ep2.svg?v=9caa091e37" width="100%" alt="Episode 2: Rascal Does Not Dream of Stream Decks"></a>
+<a href="https://github.com/Lunoriy/Lunoriy-Deck"><img src="assets/show/ep2-9caa091e.svg" width="100%" alt="Episode 2: Rascal Does Not Dream of Stream Decks"></a>
 
 **[lunoriy deck](https://github.com/Lunoriy/Lunoriy-Deck)** · a native Stream Deck Mini app for Linux with live glass keys
 
 <br>
 
-<a href="https://github.com/Lunoriy/Pods"><img src="assets/show/ep3.svg?v=0b1913b7f9" width="100%" alt="Episode 3: Rascal Does Not Dream of AirPods"></a>
+<a href="https://github.com/Lunoriy/Pods"><img src="assets/show/ep3-0b1913b7.svg" width="100%" alt="Episode 3: Rascal Does Not Dream of AirPods"></a>
 
 **[pods](https://github.com/Lunoriy/Pods)** · AirPods control and iPhone mirroring for Linux
 
 <br>
 
-<a href="https://github.com/Lunoriy/lunoriy-ssd"><img src="assets/show/ep4.svg?v=9033ec7161" width="100%" alt="Episode 4: Rascal Does Not Dream of Dying Drives"></a>
+<a href="https://github.com/Lunoriy/lunoriy-ssd"><img src="assets/show/ep4-9033ec71.svg" width="100%" alt="Episode 4: Rascal Does Not Dream of Dying Drives"></a>
 
 **[lunoriy ssd](https://github.com/Lunoriy/lunoriy-ssd)** · health, speed and care for Samsung NVMe drives on Linux
 
 <br>
 
-<img src="assets/show/numbers.svg?v=63e0aab75b" width="100%" alt="The Numbers">
+<img src="assets/show/numbers-63e0aab7.svg" width="100%" alt="The Numbers">
 
-<img src="assets/commit-ticker-25.svg?v=2c3f80f5b3" width="100%" alt="Recent GitHub commits" loading="lazy">
+<img src="assets/commit-ticker-25.svg" width="100%" alt="Recent GitHub commits" loading="lazy">
 
 <img src="assets/profile-streak.svg?v=ee139536024f" width="100%" alt="GitHub contribution streaks" loading="lazy">
 
@@ -47,7 +47,7 @@
 
 <br>
 
-<img src="assets/show/music.svg?v=a347c4f9b4" width="100%" alt="On Repeat">
+<img src="assets/show/music-a347c4f9.svg" width="100%" alt="On Repeat">
 
 <a href="https://open.spotify.com/user/31lmbl4urflu6dto7r5rsxmbswyy"><img src="https://spotify-recently-played.jeffreyca.workers.dev/svg?user=31lmbl4urflu6dto7r5rsxmbswyy&amp;count=1&amp;width=760&amp;theme=transparent&amp;art=1&amp;header=0&amp;logo=0&amp;profile=off&amp;username=off&amp;avatar=0&amp;time=0&amp;now_playing=1&amp;progress=0&amp;explicit=0&amp;duration=0&amp;album=0&amp;accent_color=00000000&amp;logo_color=ffffff" width="100%" alt="Now playing" loading="lazy"></a>
 
@@ -55,7 +55,7 @@
 
 <br>
 
-<img src="assets/show/finale.svg?v=2595ec6de7" width="100%" alt="i use arch, btw">
+<img src="assets/show/finale-2595ec6d.svg" width="100%" alt="i use arch, btw">
 
 <sub>Artwork © Hajime Kamoshida / KADOKAWA / Aobuta Project. Fan page, not affiliated.</sub>
 
