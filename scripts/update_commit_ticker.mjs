@@ -1,3 +1,5 @@
+import { color, line, text } from "./show.mjs";
+
 const privateToken = process.env.PRIVATE_GITHUB_TOKEN;
 const token = privateToken || process.env.GITHUB_TOKEN;
 const headers = {
@@ -57,7 +59,7 @@ for (let page = 1; page <= 10 && commits.length < 25; page += 1) {
 
     const repoLabel = isPrivate ? "private" : repoName.replace(/^Lunoriy\//, "");
     for (const commit of [...pushedCommits].reverse()) {
-      commits.push(`${repoLabel}  /  ${shortMessage(commit.commit?.message)}`);
+      commits.push([repoLabel, shortMessage(commit.commit?.message)]);
       if (commits.length >= 25) break;
     }
   }
@@ -65,41 +67,20 @@ for (let page = 1; page <= 10 && commits.length < 25; page += 1) {
 
 const tickerItems = privateToken
   ? commits
-  : ["private commits: add PRIVATE_GITHUB_TOKEN", ...commits];
-if (!tickerItems.length) tickerItems.push("no recent commits");
-const escapeXml = (value) => value
-  .replaceAll("&", "&amp;")
-  .replaceAll("<", "&lt;")
-  .replaceAll(">", "&gt;")
-  .replaceAll('"', "&quot;");
-const items = tickerItems.map(escapeXml).join("     ·     ");
-const sequence = `${items}     ·     `;
-const repeated = `${sequence}${items}     ·     `;
-const sequenceWidth = Math.ceil(Array.from(sequence).length * 7.8);
-const duration = Math.max(36, sequenceWidth / 30).toFixed(1);
+  : [["private commits", "add PRIVATE_GITHUB_TOKEN"], ...commits];
+if (!tickerItems.length) tickerItems.push(["no recent commits", ""]);
+const shades = [color.violet, color.red, color.blue, color.orange, color.pink];
+const shadeOf = new Map();
+for (const [repo] of tickerItems) if (!shadeOf.has(repo)) shadeOf.set(repo, shades[shadeOf.size % shades.length]);
+const track = line(tickerItems.flatMap(([repo, message]) => [[`${repo}  `, shadeOf.get(repo)], [`${message}      `, color.gray]]), 82, 27);
+const copies = Math.ceil(1400 / track.width) + 1;
 
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="760" height="60" viewBox="0 0 760 60" role="img" aria-label="Latest ${commits.length} GitHub commits">
-  <animate attributeName="opacity" from="0" to="1" begin="0s" dur="1.8s" fill="freeze"/>
-  <defs>
-    <clipPath id="clip"><rect width="760" height="60" rx="0"/></clipPath>
-    <style>
-      .ticker { fill: #ffffff; }
-      .ticker-label { fill: #8c8c8c; font: 10px ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing: 1.5px; }
-      @media (prefers-color-scheme: light) {
-        .ticker { fill: #393c40; }
-        .ticker-label { fill: #6b7076; }
-      }
-    </style>
-  </defs>
-  <text class="ticker-label" x="0" y="14">LATEST ${commits.length} COMMITS</text>
-  <g clip-path="url(#clip)">
-    <g>
-      <animateTransform attributeName="transform" type="translate" from="0 0" to="-${sequenceWidth} 0" dur="${duration}s" repeatCount="indefinite"/>
-      <text class="ticker" x="0" y="46" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" letter-spacing="0.4">
-      <animate attributeName="opacity" from="0" to="1" begin="0s" dur="1.8s" fill="freeze"/>
-      ${repeated.trimEnd()}
-      </text>
-    </g>
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="104" viewBox="0 0 1400 104" role="img" aria-label="Latest ${commits.length} GitHub commits">
+  <defs>${track.defs}<g id="track">${track.body}</g></defs>
+  ${text(`Latest ${commits.length} commits`, 60, 28, 25, color.gray, { track: 0.8 })}
+  <g>
+    <animateTransform attributeName="transform" type="translate" from="0 0" to="${(-track.width).toFixed(1)} 0" dur="${Math.max(36, track.width / 55).toFixed(1)}s" repeatCount="indefinite"/>
+    ${Array.from({ length: copies }, (_, i) => `<use href="#track" x="${(60 + i * track.width).toFixed(1)}"/>`).join("")}
   </g>
 </svg>`;
 

@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { color, text } from "./show.mjs";
 
 const token = process.env.PRIVATE_GITHUB_TOKEN;
 if (!token) {
@@ -126,10 +127,10 @@ while (currentDate && activeDates.has(currentDate)) {
   currentDate = new Date(dateValue(currentDate) - dayMs).toISOString().slice(0, 10);
 }
 
-const chartLeft = 50;
-const chartRight = 710;
-const chartTop = 52;
-const chartBottom = 132;
+const chartLeft = 60;
+const chartRight = 1340;
+const chartTop = 70;
+const chartBottom = 370;
 const chartHeight = chartBottom - chartTop;
 const firstWeek = new Date(dateValue(graphStartIso));
 firstWeek.setUTCDate(firstWeek.getUTCDate() - firstWeek.getUTCDay());
@@ -162,7 +163,7 @@ while (monthCursor <= today) {
   const elapsedDays = (dateValue(labelDate) - dateValue(graphStartIso)) / dayMs;
   const rangeDays = (dateValue(todayIso) - dateValue(graphStartIso)) / dayMs || 1;
   const x = chartLeft + elapsedDays / rangeDays * (chartRight - chartLeft);
-  monthLabels.push(`  <text x="${x.toFixed(2)}" y="40" class="label">${month}</text>`);
+  monthLabels.push({ x, month });
   monthCursor.setUTCMonth(monthCursor.getUTCMonth() + 1);
 }
 
@@ -179,7 +180,7 @@ const points = [
   { x: chartLeft, y: chartBottom },
   ...weeklyLevels.map((value, index) => ({
     x: chartLeft + (index + 1) * weekStep,
-    y: chartBottom - value / maximumActivity * (chartHeight - 12),
+    y: chartBottom - value / maximumActivity * (chartHeight - 20),
   })),
 ];
 const linePath = points.map(({ x, y }, index) =>
@@ -190,81 +191,37 @@ const pathLength = points.slice(1).reduce((length, point, index) => {
   const previous = points[index];
   return length + Math.hypot(point.x - previous.x, point.y - previous.y);
 }, 0).toFixed(2);
-const monthText = monthLabels.join("\n");
+// the first month is only a rest, its name would run into the next one
+const monthText = monthLabels
+  .filter(({ x }, index) => index === monthLabels.length - 1 || monthLabels[index + 1].x - x > 80)
+  .map(({ x, month }) => text(month, x, chartBottom + 40, 25, color.gray)).join("\n");
 
-const activitySvg = `<svg xmlns="http://www.w3.org/2000/svg" width="760" height="160" viewBox="0 0 760 160" role="img" aria-label="Animated cumulative GitHub activity graph, ${graphTotal} contributions in the last three months">
-  <animate attributeName="opacity" from="0" to="1" begin="0s" dur="1.8s" fill="freeze"/>
-  <style>
-    .label { fill: #8c8c8c; font: 10px ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .count { fill: #ffffff; font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .grid { stroke: #393c40; stroke-width: 1; opacity: .3; }
-    .area { fill: #8c8c8c; }
-    .line { fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .marker { fill: #ffffff; }
-    @media (prefers-color-scheme: light) {
-      .label { fill: #6b7076; }
-      .count { fill: #393c40; }
-      .area { fill: #393c40; }
-      .line { stroke: #393c40; }
-      .marker { fill: #393c40; }
-    }
-  </style>
-  <text x="${chartLeft}" y="18" class="label">CUMULATIVE ACTIVITY / LAST 3 MONTHS</text>
+const activitySvg = `<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="424" viewBox="0 0 1400 424" role="img" aria-label="Cumulative GitHub activity, ${graphTotal} contributions in the last three months">
+  <defs>
+    <linearGradient id="stroke" gradientUnits="userSpaceOnUse" x1="${chartLeft}" y1="0" x2="${chartRight}" y2="0"><stop offset=".55" stop-color="${color.blue}"/><stop offset=".78" stop-color="${color.violet}"/><stop offset="1" stop-color="${color.red}"/></linearGradient>
+  </defs>
+  ${text("Last three months", chartLeft, 34, 29, color.gray, { track: 0.8 })}
+  ${text(`${graphTotal.toLocaleString("en-US")} contributions`, chartRight, 34, 29, color.red, { anchor: "end", track: 0.8 })}
 ${monthText}
-  <text x="${chartRight}" y="20" text-anchor="end" class="count">${graphTotal.toLocaleString("en-US")} contributions</text>
-  <line x1="${chartLeft}" y1="${chartTop}" x2="${chartRight}" y2="${chartTop}" class="grid"/>
-  <line x1="${chartLeft}" y1="${(chartTop + chartBottom) / 2}" x2="${chartRight}" y2="${(chartTop + chartBottom) / 2}" class="grid"/>
-  <line x1="${chartLeft}" y1="${chartBottom}" x2="${chartRight}" y2="${chartBottom}" class="grid"/>
-  <path d="${areaPath}" class="area" opacity="0">
-    <animate attributeName="opacity" from="0" to="0.2" begin="0.5s" dur="9s" fill="freeze"/>
+  <path d="M${chartLeft} ${chartBottom}H${chartRight}" stroke="${color.gray}" stroke-opacity=".4" stroke-width="2"/>
+  <path d="${areaPath}" fill="url(#stroke)" opacity=".22"/>
+  <path d="${linePath}" fill="none" stroke="url(#stroke)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${pathLength}">
+    <animate attributeName="stroke-dashoffset" from="${pathLength}" to="0" dur="4s" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .2 1"/>
   </path>
-  <path d="${linePath}" class="line" stroke-dasharray="${pathLength}" stroke-dashoffset="${pathLength}">
-    <animate attributeName="stroke-dashoffset" from="${pathLength}" to="0" begin="0s" dur="12s" fill="freeze"/>
-    <animate attributeName="stroke-width" values="2;2.5;2" begin="12s" dur="6s" repeatCount="indefinite"/>
-  </path>
-  <circle r="3" class="marker" opacity="0">
-    <animateMotion path="${linePath}" begin="12s" dur="26s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0;1;0.35;1" begin="12s" dur="2.8s" repeatCount="indefinite"/>
-  </circle>
+  <circle cx="${chartRight}" cy="${points.at(-1).y.toFixed(2)}" r="10" fill="${color.red}"><animate attributeName="r" values="10;14;10" dur="2.4s" repeatCount="indefinite"/></circle>
 </svg>`;
 
 const formatDays = (days) => `${days} day${days === 1 ? "" : "s"}`;
 const metrics = [
-  {
-    label: "CONTRIBUTIONS / YEAR",
-    value: total.toLocaleString("en-US"),
-    icon: '<path d="M11 5v8c0 3 2 5 5 5h5c3 0 5 2 5 5v7"/><circle cx="11" cy="5" r="3"/><circle cx="11" cy="25" r="3"/><circle cx="26" cy="30" r="3"/>',
-  },
-  {
-    label: "CURRENT STREAK",
-    value: formatDays(currentStreak),
-    icon: '<path d="M20 4c-2 7-10 9-10 18a10 10 0 0 0 20 0c0-5-3-9-8-13 0 4-2 6-4 8-2-4 0-8 2-13Z"/><path d="M20 19c-2 3-4 5-4 8a4 4 0 0 0 8 0c0-2-1-4-4-8Z"/>',
-  },
-  {
-    label: "LONGEST / YEAR",
-    value: formatDays(longestStreak),
-    icon: '<rect x="7" y="8" width="26" height="24" rx="3"/><path d="M13 5v6m14-6v6M7 15h26M13 21h5m5 0h4m-14 6h5"/>',
-  },
+  { label: "contributions this year", value: total.toLocaleString("en-US"), fill: color.violet },
+  { label: "days in a row", value: String(currentStreak), fill: color.red },
+  { label: "longest streak in days", value: String(longestStreak), fill: color.blue },
 ];
-const metricSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="760" height="104" viewBox="0 0 760 104" role="img" aria-label="${total} contributions, current streak ${formatDays(currentStreak)}, longest streak ${formatDays(longestStreak)}">
-  <animate attributeName="opacity" from="0" to="1" begin="0.2s" dur="1.8s" fill="freeze"/>
-  <style>
-    .label { fill: #8c8c8c; font: 9px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 1px; }
-    .value { fill: #ffffff; font: 24px ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .icon { fill: none; stroke: #d0d0d0; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-    .divider { stroke: #393c40; stroke-width: 1; }
-    @media (prefers-color-scheme: light) {
-      .label { fill: #6b7076; }
-      .value { fill: #393c40; }
-      .icon { stroke: #393c40; }
-    }
-  </style>
-  <line x1="253" y1="16" x2="253" y2="88" class="divider"/>
-  <line x1="507" y1="16" x2="507" y2="88" class="divider"/>
-${metrics.map(({ label, value, icon }, index) => {
-  const center = 126 + index * 254;
-  const delay = (index * 0.35).toFixed(2);
-  return `  <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="${delay}s" dur="0.8s" fill="freeze"/><g transform="translate(${center - 94} 34)" class="icon">${icon}</g><text x="${center + 24}" y="42" text-anchor="middle" class="label">${label}</text><text x="${center + 24}" y="72" text-anchor="middle" class="value">${value}</text></g>`;
+const metricSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="230" viewBox="0 0 1400 230" role="img" aria-label="${total} contributions, current streak ${formatDays(currentStreak)}, longest streak ${formatDays(longestStreak)}">
+${metrics.map(({ label, value, fill }, index) => {
+  const x = [60, 700, 1340][index];
+  const anchor = ["start", "middle", "end"][index];
+  return `  ${text(value, x, 138, 140, fill, { anchor })}${text(label, x, 194, 29, color.gray, { anchor, track: 0.8 })}`;
 }).join("\n")}
 </svg>`;
 

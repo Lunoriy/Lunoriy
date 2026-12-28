@@ -2,64 +2,60 @@
 
 <img src="assets/show/hero.svg" width="100%" alt="Lunoriy">
 
-[![Spotify](https://img.shields.io/badge/Spotify-Profile-2b2b2b?style=flat-square&logo=spotify&logoColor=white)](https://open.spotify.com/user/31lmbl4urflu6dto7r5rsxmbswyy)
-![Views](https://komarev.com/ghpvc/?username=Lunoriy&style=flat-square&color=2b2b2b&label=views)
-![Arch Linux](https://img.shields.io/badge/Arch_Linux-2b2b2b?style=flat-square&logo=arch-linux&logoColor=white)
-![GNOME](https://img.shields.io/badge/GNOME-2b2b2b?style=flat-square&logo=gnome&logoColor=white)
-![Rust](https://img.shields.io/badge/Rust-2b2b2b?style=flat-square&logo=rust&logoColor=white)
-![Python](https://img.shields.io/badge/Python-2b2b2b?style=flat-square&logo=python&logoColor=white)
-![Git](https://img.shields.io/badge/Git-2b2b2b?style=flat-square&logo=git&logoColor=white)
-![GitHub](https://img.shields.io/badge/GitHub-2b2b2b?style=flat-square&logo=github&logoColor=white)
-
-<img src="assets/show/cast.svg" width="100%" alt="The cast of Rascal Does Not Dream">
+[![Spotify](https://img.shields.io/badge/Spotify-Profile-dc4c5a?style=flat-square&labelColor=dc4c5a&logo=spotify&logoColor=white)](https://open.spotify.com/user/31lmbl4urflu6dto7r5rsxmbswyy)
+![Views](https://komarev.com/ghpvc/?username=Lunoriy&style=flat-square&color=dd8442&labelColor=dd8442&label=views)
+![Arch Linux](https://img.shields.io/badge/Arch_Linux-3b9ae0?style=flat-square&logo=arch-linux&logoColor=white)
+![GNOME](https://img.shields.io/badge/GNOME-8f7cf7?style=flat-square&logo=gnome&logoColor=white)
+![Rust](https://img.shields.io/badge/Rust-dd8442?style=flat-square&logo=rust&logoColor=white)
+![Python](https://img.shields.io/badge/Python-e0708c?style=flat-square&logo=python&logoColor=white)
+![Git](https://img.shields.io/badge/Git-dc4c5a?style=flat-square&logo=git&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-8f7cf7?style=flat-square&logo=github&logoColor=white)
 
 <br>
 
-<a href="https://github.com/Lunoriy/liquid-glass"><picture><source media="(prefers-color-scheme: light)" srcset="assets/show/ep1-light.svg"><img src="assets/show/ep1.svg" width="100%" alt="Episode 1: Rascal Does Not Dream of Liquid Glass"></picture></a>
+<a href="https://github.com/Lunoriy/liquid-glass"><img src="assets/show/ep1.svg" width="100%" alt="Episode 1: Rascal Does Not Dream of Liquid Glass"></a>
 
 **[liquid glass](https://github.com/Lunoriy/liquid-glass)** · a complete glass theme for GNOME Shell 51: dock, widgets, music pill, GTK, Firefox, kitty and icons
 
 <br>
 
-<a href="https://github.com/Lunoriy/Lunoriy-Deck"><picture><source media="(prefers-color-scheme: light)" srcset="assets/show/ep2-light.svg"><img src="assets/show/ep2.svg" width="100%" alt="Episode 2: Rascal Does Not Dream of Stream Decks"></picture></a>
+<a href="https://github.com/Lunoriy/Lunoriy-Deck"><img src="assets/show/ep2.svg" width="100%" alt="Episode 2: Rascal Does Not Dream of Stream Decks"></a>
 
 **[lunoriy deck](https://github.com/Lunoriy/Lunoriy-Deck)** · a native Stream Deck Mini app for Linux with live glass keys
 
 <br>
 
-<a href="https://github.com/Lunoriy/Pods"><picture><source media="(prefers-color-scheme: light)" srcset="assets/show/ep3-light.svg"><img src="assets/show/ep3.svg" width="100%" alt="Episode 3: Rascal Does Not Dream of AirPods"></picture></a>
+<a href="https://github.com/Lunoriy/Pods"><img src="assets/show/ep3.svg" width="100%" alt="Episode 3: Rascal Does Not Dream of AirPods"></a>
 
 **[pods](https://github.com/Lunoriy/Pods)** · AirPods control and iPhone mirroring for Linux
 
 <br>
 
-<a href="https://github.com/Lunoriy/lunoriy-ssd"><picture><source media="(prefers-color-scheme: light)" srcset="assets/show/ep4-light.svg"><img src="assets/show/ep4.svg" width="100%" alt="Episode 4: Rascal Does Not Dream of Dying Drives"></picture></a>
+<a href="https://github.com/Lunoriy/lunoriy-ssd"><img src="assets/show/ep4.svg" width="100%" alt="Episode 4: Rascal Does Not Dream of Dying Drives"></a>
 
 **[lunoriy ssd](https://github.com/Lunoriy/lunoriy-ssd)** · health, speed and care for Samsung NVMe drives on Linux
 
 <br>
 
-<picture><source media="(prefers-color-scheme: light)" srcset="assets/show/numbers-light.svg"><img src="assets/show/numbers.svg" width="100%" alt="The Numbers"></picture>
+<img src="assets/show/numbers.svg" width="100%" alt="The Numbers">
 
-<img src="assets/commit-ticker-25.svg" width="760" alt="Recent GitHub commits" loading="lazy">
+<img src="assets/commit-ticker-25.svg" width="100%" alt="Recent GitHub commits" loading="lazy">
 
-<img src="assets/profile-streak.svg?v=89f7999dd00c" width="760" alt="GitHub contribution streaks" loading="lazy">
+<img src="assets/profile-streak.svg?v=99b7c6305a01" width="100%" alt="GitHub contribution streaks" loading="lazy">
 
-<img src="assets/profile-activity.svg?v=3e44c7c18dd9" width="100%" alt="GitHub activity graph" loading="lazy">
+<img src="assets/profile-activity.svg?v=4495a07446e3" width="100%" alt="GitHub activity graph" loading="lazy">
 
 <br>
 
-<picture><source media="(prefers-color-scheme: light)" srcset="assets/show/music-light.svg"><img src="assets/show/music.svg" width="100%" alt="On Repeat"></picture>
-
-<img src="assets/now-playing-label.svg" width="100%" alt="Now Playing" loading="lazy">
+<img src="assets/show/music.svg" width="100%" alt="On Repeat">
 
 <a href="https://open.spotify.com/user/31lmbl4urflu6dto7r5rsxmbswyy"><img src="https://spotify-recently-played.jeffreyca.workers.dev/svg?user=31lmbl4urflu6dto7r5rsxmbswyy&amp;count=1&amp;width=760&amp;theme=transparent&amp;art=1&amp;header=0&amp;logo=0&amp;profile=off&amp;username=off&amp;avatar=0&amp;time=0&amp;now_playing=1&amp;progress=0&amp;explicit=0&amp;duration=0&amp;album=0&amp;accent_color=00000000&amp;logo_color=ffffff" width="100%" alt="Now playing" loading="lazy"></a>
 
-<a href="https://open.spotify.com/user/31lmbl4urflu6dto7r5rsxmbswyy"><img src="https://spotify-recently-played.jeffreyca.workers.dev/svg?user=31lmbl4urflu6dto7r5rsxmbswyy&amp;width=760&amp;theme=transparent&amp;time=0&amp;logo=0&amp;now_playing=0&amp;explicit=0&amp;username=off&amp;accent_color=ffffff&amp;logo_color=ffffff" width="100%" alt="Recently played" loading="lazy"></a>
+<a href="https://open.spotify.com/user/31lmbl4urflu6dto7r5rsxmbswyy"><img src="https://spotify-recently-played.jeffreyca.workers.dev/svg?user=31lmbl4urflu6dto7r5rsxmbswyy&amp;width=760&amp;theme=transparent&amp;header=0&amp;time=0&amp;logo=0&amp;now_playing=0&amp;explicit=0&amp;username=off&amp;accent_color=dc4c5a&amp;logo_color=dc4c5a" width="100%" alt="Recently played" loading="lazy"></a>
 
 <br>
 
-<img src="assets/show/finale.svg" width="100%" alt="To be continued. i use arch, btw. mai approves">
+<img src="assets/show/finale.svg" width="100%" alt="i use arch, btw">
 
 <sub>Artwork © Hajime Kamoshida / KADOKAWA / Aobuta Project. Fan page, not affiliated.</sub>
 
