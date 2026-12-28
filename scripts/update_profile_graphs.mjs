@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { color, text } from "./show.mjs";
+import { color, light, text } from "./show.mjs";
 
 const token = process.env.PRIVATE_GITHUB_TOKEN;
 if (!token) {
@@ -201,18 +201,18 @@ const activitySvg = `<svg xmlns="http://www.w3.org/2000/svg" width="1400" height
   ${text(`${graphTotal.toLocaleString("en-US")} contributions`, chartRight, 34, 29, color.gray, { anchor: "end", track: 0.8 })}
 ${monthText}
   <path d="M${chartLeft} ${chartBottom}H${chartRight}" stroke="${color.gray}" stroke-opacity=".4" stroke-width="2"/>
-  <path d="${areaPath}" fill="${color.violet}" opacity=".18"/>
-  <path d="${linePath}" fill="none" stroke="${color.violet}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${pathLength}">
+  <path d="${areaPath}" fill="${color.white}" opacity=".18"/>
+  <path d="${linePath}" fill="none" stroke="${color.white}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${pathLength}">
     <animate attributeName="stroke-dashoffset" from="${pathLength}" to="0" dur="4s" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .2 1"/>
   </path>
-  <circle cx="${chartRight}" cy="${points.at(-1).y.toFixed(2)}" r="10" fill="${color.violet}"><animate attributeName="r" values="10;14;10" dur="2.4s" repeatCount="indefinite"/></circle>
+  <circle cx="${chartRight}" cy="${points.at(-1).y.toFixed(2)}" r="10" fill="${color.white}"><animate attributeName="r" values="10;14;10" dur="2.4s" repeatCount="indefinite"/></circle>
 </svg>`;
 
 const formatDays = (days) => `${days} day${days === 1 ? "" : "s"}`;
 const metrics = [
-  { label: "contributions this year", value: total.toLocaleString("en-US"), fill: color.violet },
-  { label: "days in a row", value: String(currentStreak), fill: color.violet },
-  { label: "longest streak in days", value: String(longestStreak), fill: color.violet },
+  { label: "contributions this year", value: total.toLocaleString("en-US"), fill: color.white },
+  { label: "days in a row", value: String(currentStreak), fill: color.white },
+  { label: "longest streak in days", value: String(longestStreak), fill: color.white },
 ];
 const metricSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="230" viewBox="0 0 1400 230" role="img" aria-label="${total} contributions, current streak ${formatDays(currentStreak)}, longest streak ${formatDays(longestStreak)}">
 ${metrics.map(({ label, value, fill }, index) => {
@@ -239,5 +239,7 @@ for (const [name, svg] of [
 await Promise.all([
   writeFile("assets/profile-activity.svg", activitySvg),
   writeFile("assets/profile-streak.svg", metricSvg),
+  writeFile("assets/profile-activity-light.svg", light(activitySvg)),
+  writeFile("assets/profile-streak-light.svg", light(metricSvg)),
   writeFile("README.md", readme),
 ]);

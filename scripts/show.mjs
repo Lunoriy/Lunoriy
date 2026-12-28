@@ -2,7 +2,9 @@
 import { readFile } from "node:fs/promises";
 
 const { em, glyphs } = JSON.parse(await readFile(new URL("./letters.json", import.meta.url), "utf8"));
-export const color = { violet: "#8d84d8", gray: "#8b949e" };
+export const color = { white: "#f0f3f6", gray: "#8b949e" };
+/** The same picture with dark letters, for the light theme of GitHub. */
+export const light = (svg) => svg.replaceAll(color.white, "#1f2328");
 
 const known = (value) => Array.from(String(value)).filter((c) => glyphs[c]);
 export const width = (value, size, track = 0) => known(value).reduce((sum, c) => sum + glyphs[c][0] * size / em + track, 0);

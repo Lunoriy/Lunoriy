@@ -1,4 +1,4 @@
-import { color, line, text } from "./show.mjs";
+import { color, light, line, text } from "./show.mjs";
 
 const privateToken = process.env.PRIVATE_GITHUB_TOKEN;
 const token = privateToken || process.env.GITHUB_TOKEN;
@@ -69,7 +69,7 @@ const tickerItems = privateToken
   ? commits
   : [["private commits", "add PRIVATE_GITHUB_TOKEN"], ...commits];
 if (!tickerItems.length) tickerItems.push(["no recent commits", ""]);
-const track = line(tickerItems.flatMap(([repo, message]) => [[`${repo}  `, color.violet], [`${message}      `, color.gray]]), 82, 27);
+const track = line(tickerItems.flatMap(([repo, message]) => [[`${repo}  `, color.white], [`${message}      `, color.gray]]), 82, 27);
 const copies = Math.ceil(1400 / track.width) + 1;
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="104" viewBox="0 0 1400 104" role="img" aria-label="Latest ${commits.length} GitHub commits">
@@ -82,5 +82,8 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="104" v
 </svg>`;
 
 await import("node:fs/promises").then(({ mkdir, writeFile }) =>
-  mkdir("assets", { recursive: true }).then(() => writeFile("assets/commit-ticker-25.svg", svg))
+  mkdir("assets", { recursive: true }).then(() => Promise.all([
+    writeFile("assets/commit-ticker-25.svg", svg),
+    writeFile("assets/commit-ticker-25-light.svg", light(svg)),
+  ]))
 );
