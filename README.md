@@ -57,6 +57,5 @@
 
 <picture><source media="(prefers-color-scheme: light)" srcset="assets/show/finale-light-74a2c434.svg"><img src="assets/show/finale-5480bf3b.svg" width="100%" alt="i use arch, btw"></picture>
 
-<sub>Artwork © Hajime Kamoshida / KADOKAWA / Aobuta Project. Fan page, not affiliated.</sub>
 
 </div>
