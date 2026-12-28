@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/header.svg" width="100%" alt="Lunoriy">
+<img src="assets/show/hero.svg" width="100%" alt="Lunoriy">
 
 [![Spotify](https://img.shields.io/badge/Spotify-Profile-2b2b2b?style=flat-square&logo=spotify&logoColor=white)](https://open.spotify.com/user/31lmbl4urflu6dto7r5rsxmbswyy)
 ![Views](https://komarev.com/ghpvc/?username=Lunoriy&style=flat-square&color=2b2b2b&label=views)
@@ -11,39 +11,35 @@
 ![Git](https://img.shields.io/badge/Git-2b2b2b?style=flat-square&logo=git&logoColor=white)
 ![GitHub](https://img.shields.io/badge/GitHub-2b2b2b?style=flat-square&logo=github&logoColor=white)
 
-<img src="assets/sec-series.svg" width="100%" alt="rascal does not dream">
-
-<img src="assets/mai-lineup.svg" width="760" alt="Mai Sakurajima in five styles">
-
-<img src="assets/sec-projects.svg" width="100%" alt="projects" loading="lazy">
-
-<a href="https://github.com/Lunoriy/liquid-glass"><img src="assets/shots/liquid-glass.webp" width="100%" alt="Mai Sakurajima looks at a desktop with Liquid Glass" loading="lazy"></a>
-
-**[liquid glass](https://github.com/Lunoriy/liquid-glass)**<br>
-<sub>glass theme for GNOME Shell 51: dock, widgets, music pill, GTK, Firefox, kitty and icons</sub>
+<img src="assets/show/cast.svg" width="100%" alt="The cast of Rascal Does Not Dream">
 
 <br>
 
-<a href="https://github.com/Lunoriy/Lunoriy-Deck"><img src="assets/shots/deck.webp" width="100%" alt="Mai Sakurajima next to the window of Lunoriy Deck" loading="lazy"></a>
+<a href="https://github.com/Lunoriy/liquid-glass"><picture><source media="(prefers-color-scheme: light)" srcset="assets/show/ep1-light.svg"><img src="assets/show/ep1.svg" width="100%" alt="Episode 1: Rascal Does Not Dream of Liquid Glass"></picture></a>
 
-**[lunoriy deck](https://github.com/Lunoriy/Lunoriy-Deck)**<br>
-<sub>native Stream Deck Mini app for Linux with live glass keys</sub>
-
-<br>
-
-<a href="https://github.com/Lunoriy/Pods"><img src="assets/shots/pods.webp" width="100%" alt="Mai Sakurajima with a phone next to the windows of Pods" loading="lazy"></a>
-
-**[pods](https://github.com/Lunoriy/Pods)**<br>
-<sub>AirPods control and iPhone mirroring for Linux</sub>
+**[liquid glass](https://github.com/Lunoriy/liquid-glass)** · a complete glass theme for GNOME Shell 51: dock, widgets, music pill, GTK, Firefox, kitty and icons
 
 <br>
 
-<a href="https://github.com/Lunoriy/lunoriy-ssd"><img src="assets/shots/ssd.webp" width="100%" alt="Mai Sakurajima looks at the window of Lunoriy SSD" loading="lazy"></a>
+<a href="https://github.com/Lunoriy/Lunoriy-Deck"><picture><source media="(prefers-color-scheme: light)" srcset="assets/show/ep2-light.svg"><img src="assets/show/ep2.svg" width="100%" alt="Episode 2: Rascal Does Not Dream of Stream Decks"></picture></a>
 
-**[lunoriy ssd](https://github.com/Lunoriy/lunoriy-ssd)**<br>
-<sub>health, speed and care for Samsung NVMe drives on Linux</sub>
+**[lunoriy deck](https://github.com/Lunoriy/Lunoriy-Deck)** · a native Stream Deck Mini app for Linux with live glass keys
 
-<img src="assets/sec-numbers.svg" width="100%" alt="numbers" loading="lazy">
+<br>
+
+<a href="https://github.com/Lunoriy/Pods"><picture><source media="(prefers-color-scheme: light)" srcset="assets/show/ep3-light.svg"><img src="assets/show/ep3.svg" width="100%" alt="Episode 3: Rascal Does Not Dream of AirPods"></picture></a>
+
+**[pods](https://github.com/Lunoriy/Pods)** · AirPods control and iPhone mirroring for Linux
+
+<br>
+
+<a href="https://github.com/Lunoriy/lunoriy-ssd"><picture><source media="(prefers-color-scheme: light)" srcset="assets/show/ep4-light.svg"><img src="assets/show/ep4.svg" width="100%" alt="Episode 4: Rascal Does Not Dream of Dying Drives"></picture></a>
+
+**[lunoriy ssd](https://github.com/Lunoriy/lunoriy-ssd)** · health, speed and care for Samsung NVMe drives on Linux
+
+<br>
+
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/show/numbers-light.svg"><img src="assets/show/numbers.svg" width="100%" alt="The Numbers"></picture>
 
 <img src="assets/commit-ticker-25.svg" width="760" alt="Recent GitHub commits" loading="lazy">
 
@@ -51,7 +47,9 @@
 
 <img src="assets/profile-activity.svg?v=e3625899d94b" width="100%" alt="GitHub activity graph" loading="lazy">
 
-<img src="assets/sec-music.svg" width="100%" alt="on repeat" loading="lazy">
+<br>
+
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/show/music-light.svg"><img src="assets/show/music.svg" width="100%" alt="On Repeat"></picture>
 
 <img src="assets/now-playing-label.svg" width="100%" alt="Now Playing" loading="lazy">
 
@@ -59,12 +57,10 @@
 
 <a href="https://open.spotify.com/user/31lmbl4urflu6dto7r5rsxmbswyy"><img src="https://spotify-recently-played.jeffreyca.workers.dev/svg?user=31lmbl4urflu6dto7r5rsxmbswyy&amp;width=760&amp;theme=transparent&amp;time=0&amp;logo=0&amp;now_playing=0&amp;explicit=0&amp;username=off&amp;accent_color=ffffff&amp;logo_color=ffffff" width="100%" alt="Recently played" loading="lazy"></a>
 
-<img src="assets/divider.svg" width="100%" alt="" loading="lazy">
+<br>
 
-<img src="assets/mai-face.svg" width="44" alt="Mai Sakurajima" loading="lazy">
+<img src="assets/show/finale.svg" width="100%" alt="To be continued. i use arch, btw. mai approves">
 
-<sub>i use arch, btw  ·  mai approves</sub>
-
-<sub>Mai Sakurajima © Hajime Kamoshida / KADOKAWA / Aobuta Project</sub>
+<sub>Artwork © Hajime Kamoshida / KADOKAWA / Aobuta Project. Fan page, not affiliated.</sub>
 
 </div>
