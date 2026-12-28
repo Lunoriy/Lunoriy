@@ -69,10 +69,7 @@ const tickerItems = privateToken
   ? commits
   : [["private commits", "add PRIVATE_GITHUB_TOKEN"], ...commits];
 if (!tickerItems.length) tickerItems.push(["no recent commits", ""]);
-const shades = [color.violet, color.red, color.blue, color.orange, color.pink];
-const shadeOf = new Map();
-for (const [repo] of tickerItems) if (!shadeOf.has(repo)) shadeOf.set(repo, shades[shadeOf.size % shades.length]);
-const track = line(tickerItems.flatMap(([repo, message]) => [[`${repo}  `, shadeOf.get(repo)], [`${message}      `, color.gray]]), 82, 27);
+const track = line(tickerItems.flatMap(([repo, message]) => [[`${repo}  `, color.violet], [`${message}      `, color.gray]]), 82, 27);
 const copies = Math.ceil(1400 / track.width) + 1;
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="104" viewBox="0 0 1400 104" role="img" aria-label="Latest ${commits.length} GitHub commits">

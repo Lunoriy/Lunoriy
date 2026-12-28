@@ -197,25 +197,22 @@ const monthText = monthLabels
   .map(({ x, month }) => text(month, x, chartBottom + 40, 25, color.gray)).join("\n");
 
 const activitySvg = `<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="424" viewBox="0 0 1400 424" role="img" aria-label="Cumulative GitHub activity, ${graphTotal} contributions in the last three months">
-  <defs>
-    <linearGradient id="stroke" gradientUnits="userSpaceOnUse" x1="${chartLeft}" y1="0" x2="${chartRight}" y2="0"><stop offset=".55" stop-color="${color.blue}"/><stop offset=".78" stop-color="${color.violet}"/><stop offset="1" stop-color="${color.red}"/></linearGradient>
-  </defs>
   ${text("Last three months", chartLeft, 34, 29, color.gray, { track: 0.8 })}
-  ${text(`${graphTotal.toLocaleString("en-US")} contributions`, chartRight, 34, 29, color.red, { anchor: "end", track: 0.8 })}
+  ${text(`${graphTotal.toLocaleString("en-US")} contributions`, chartRight, 34, 29, color.gray, { anchor: "end", track: 0.8 })}
 ${monthText}
   <path d="M${chartLeft} ${chartBottom}H${chartRight}" stroke="${color.gray}" stroke-opacity=".4" stroke-width="2"/>
-  <path d="${areaPath}" fill="url(#stroke)" opacity=".22"/>
-  <path d="${linePath}" fill="none" stroke="url(#stroke)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${pathLength}">
+  <path d="${areaPath}" fill="${color.violet}" opacity=".18"/>
+  <path d="${linePath}" fill="none" stroke="${color.violet}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${pathLength}">
     <animate attributeName="stroke-dashoffset" from="${pathLength}" to="0" dur="4s" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .2 1"/>
   </path>
-  <circle cx="${chartRight}" cy="${points.at(-1).y.toFixed(2)}" r="10" fill="${color.red}"><animate attributeName="r" values="10;14;10" dur="2.4s" repeatCount="indefinite"/></circle>
+  <circle cx="${chartRight}" cy="${points.at(-1).y.toFixed(2)}" r="10" fill="${color.violet}"><animate attributeName="r" values="10;14;10" dur="2.4s" repeatCount="indefinite"/></circle>
 </svg>`;
 
 const formatDays = (days) => `${days} day${days === 1 ? "" : "s"}`;
 const metrics = [
   { label: "contributions this year", value: total.toLocaleString("en-US"), fill: color.violet },
-  { label: "days in a row", value: String(currentStreak), fill: color.red },
-  { label: "longest streak in days", value: String(longestStreak), fill: color.blue },
+  { label: "days in a row", value: String(currentStreak), fill: color.violet },
+  { label: "longest streak in days", value: String(longestStreak), fill: color.violet },
 ];
 const metricSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="230" viewBox="0 0 1400 230" role="img" aria-label="${total} contributions, current streak ${formatDays(currentStreak)}, longest streak ${formatDays(longestStreak)}">
 ${metrics.map(({ label, value, fill }, index) => {

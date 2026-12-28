@@ -2,7 +2,7 @@
 import { readFile } from "node:fs/promises";
 
 const { em, glyphs } = JSON.parse(await readFile(new URL("./letters.json", import.meta.url), "utf8"));
-export const color = { violet: "#8f7cf7", red: "#dc4c5a", pink: "#e0708c", blue: "#3b9ae0", orange: "#dd8442", gray: "#8b949e" };
+export const color = { violet: "#8d84d8", gray: "#8b949e" };
 
 const known = (value) => Array.from(String(value)).filter((c) => glyphs[c]);
 export const width = (value, size, track = 0) => known(value).reduce((sum, c) => sum + glyphs[c][0] * size / em + track, 0);
