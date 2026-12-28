@@ -5,9 +5,7 @@
 [![Spotify](https://img.shields.io/badge/Spotify-Profile-2d2f3a?style=flat-square&labelColor=2d2f3a&logo=spotify&logoColor=white)](https://open.spotify.com/user/31lmbl4urflu6dto7r5rsxmbswyy)
 ![Views](https://komarev.com/ghpvc/?username=Lunoriy&style=flat-square&color=2d2f3a&labelColor=2d2f3a&label=views)
 ![Arch Linux](https://img.shields.io/badge/Arch_Linux-2d2f3a?style=flat-square&logo=arch-linux&logoColor=white)
-![GNOME](https://img.shields.io/badge/GNOME-2d2f3a?style=flat-square&logo=gnome&logoColor=white)
 ![Rust](https://img.shields.io/badge/Rust-2d2f3a?style=flat-square&logo=rust&logoColor=white)
-![Python](https://img.shields.io/badge/Python-2d2f3a?style=flat-square&logo=python&logoColor=white)
 ![Git](https://img.shields.io/badge/Git-2d2f3a?style=flat-square&logo=git&logoColor=white)
 ![GitHub](https://img.shields.io/badge/GitHub-2d2f3a?style=flat-square&logo=github&logoColor=white)
 
