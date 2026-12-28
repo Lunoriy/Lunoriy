@@ -41,9 +41,9 @@
 
 <img src="assets/commit-ticker-25.svg" width="100%" alt="Recent GitHub commits" loading="lazy">
 
-<img src="assets/profile-streak.svg?v=c67765dfd3b7" width="100%" alt="GitHub contribution streaks" loading="lazy">
+<img src="assets/profile-streak.svg?v=9acfe97e8231" width="100%" alt="GitHub contribution streaks" loading="lazy">
 
-<img src="assets/profile-activity.svg?v=c36fcae8d927" width="100%" alt="GitHub activity graph" loading="lazy">
+<img src="assets/profile-activity.svg?v=c3acbc373699" width="100%" alt="GitHub activity graph" loading="lazy">
 
 <br>
 
