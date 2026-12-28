@@ -17,30 +17,28 @@
 
 <img src="assets/sec-projects.svg" width="100%" alt="projects" loading="lazy">
 
-<a href="https://github.com/Lunoriy/liquid-glass"><img src="assets/shots/liquid-glass.webp" width="100%" alt="Liquid Glass on a GNOME desktop" loading="lazy"></a>
+<a href="https://github.com/Lunoriy/liquid-glass"><img src="assets/shots/liquid-glass.webp" width="100%" alt="Mai Sakurajima looks at a desktop with Liquid Glass" loading="lazy"></a>
 
 **[liquid glass](https://github.com/Lunoriy/liquid-glass)**<br>
 <sub>glass theme for GNOME Shell 51: dock, widgets, music pill, GTK, Firefox, kitty and icons</sub>
 
 <br>
 
-<a href="https://github.com/Lunoriy/Lunoriy-Deck"><img src="assets/shots/deck.webp" width="88%" alt="The window of Lunoriy Deck" loading="lazy"></a>
+<a href="https://github.com/Lunoriy/Lunoriy-Deck"><img src="assets/shots/deck.webp" width="100%" alt="Mai Sakurajima next to the window of Lunoriy Deck" loading="lazy"></a>
 
 **[lunoriy deck](https://github.com/Lunoriy/Lunoriy-Deck)**<br>
 <sub>native Stream Deck Mini app for Linux with live glass keys</sub>
 
 <br>
 
-<a href="https://github.com/Lunoriy/Pods"><img src="assets/shots/pods-home.webp" width="31%" alt="Pods: AirPods" loading="lazy"></a>
-<a href="https://github.com/Lunoriy/Pods"><img src="assets/shots/pods-controls.webp" width="31%" alt="Pods: controls" loading="lazy"></a>
-<a href="https://github.com/Lunoriy/Pods"><img src="assets/shots/pods-iphone.webp" width="31%" alt="Pods: iPhone" loading="lazy"></a>
+<a href="https://github.com/Lunoriy/Pods"><img src="assets/shots/pods.webp" width="100%" alt="Mai Sakurajima with a phone next to the windows of Pods" loading="lazy"></a>
 
 **[pods](https://github.com/Lunoriy/Pods)**<br>
 <sub>AirPods control and iPhone mirroring for Linux</sub>
 
 <br>
 
-<a href="https://github.com/Lunoriy/lunoriy-ssd"><img src="assets/shots/ssd.webp" width="88%" alt="The window of Lunoriy SSD" loading="lazy"></a>
+<a href="https://github.com/Lunoriy/lunoriy-ssd"><img src="assets/shots/ssd.webp" width="100%" alt="Mai Sakurajima looks at the window of Lunoriy SSD" loading="lazy"></a>
 
 **[lunoriy ssd](https://github.com/Lunoriy/lunoriy-ssd)**<br>
 <sub>health, speed and care for Samsung NVMe drives on Linux</sub>
@@ -66,5 +64,7 @@
 <img src="assets/mai-face.svg" width="44" alt="Mai Sakurajima" loading="lazy">
 
 <sub>i use arch, btw  ·  mai approves</sub>
+
+<sub>Mai Sakurajima © Hajime Kamoshida / KADOKAWA / Aobuta Project</sub>
 
 </div>
