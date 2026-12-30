@@ -39,9 +39,9 @@
 
 <picture><source media="(prefers-color-scheme: light)" srcset="assets/commit-ticker-25-light.svg"><img src="assets/commit-ticker-25.svg" width="100%" alt="Recent GitHub commits" loading="lazy"></picture>
 
-<picture><source media="(prefers-color-scheme: light)" srcset="assets/profile-streak-light.svg"><img src="assets/profile-streak.svg?v=6df8afe86f70" width="100%" alt="GitHub contribution streaks" loading="lazy"></picture>
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/profile-streak-light.svg"><img src="assets/profile-streak.svg?v=e052e1bc6195" width="100%" alt="GitHub contribution streaks" loading="lazy"></picture>
 
-<picture><source media="(prefers-color-scheme: light)" srcset="assets/profile-activity-light.svg"><img src="assets/profile-activity.svg?v=af743c0633dd" width="100%" alt="GitHub activity graph" loading="lazy"></picture>
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/profile-activity-light.svg"><img src="assets/profile-activity.svg?v=d545df6787ef" width="100%" alt="GitHub activity graph" loading="lazy"></picture>
 
 <br>
 
