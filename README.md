@@ -41,7 +41,7 @@
 
 <picture><source media="(prefers-color-scheme: light)" srcset="assets/profile-streak-light.svg"><img src="assets/profile-streak.svg?v=815957ce8007" width="100%" alt="GitHub contribution streaks" loading="lazy"></picture>
 
-<picture><source media="(prefers-color-scheme: light)" srcset="assets/profile-activity-light.svg"><img src="assets/profile-activity.svg?v=905b8a3f6566" width="100%" alt="GitHub activity graph" loading="lazy"></picture>
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/profile-activity-light.svg"><img src="assets/profile-activity.svg?v=9fdbb9956dfa" width="100%" alt="GitHub activity graph" loading="lazy"></picture>
 
 <br>
 
